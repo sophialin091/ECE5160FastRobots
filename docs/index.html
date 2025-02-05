@@ -76,7 +76,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab1/artemis.jpg" alt="..." />
                         </div>
                     </div>
                     <!-- Portfolio Item 2-->
@@ -85,7 +85,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/cake.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab1/Bluetooth_FM_Color.png" alt="..." />
                         </div>
                     </div>
                     <!-- Portfolio Item 3-->
@@ -336,7 +336,7 @@
                                     <p class="mb-4">In this lab, BLE (Bluetooth Low Energy) method is used for communication between Artemis (C compiled by Arduino) and Laptop (Python running in Jupyter lab). </p> -->
                                     <h3><br>Prelab</h3>
                                     <p class="mb-4">The prelab for this section of the lab was to set up the virtual environment. I needed to install python on my device, activate the virtual environment, and then install the necessary packages. I downloaded the lab codebase onto my project directory, and then started the Jupyter server, where all the python code for this lab was written. I also set up the Artemis board with the downloaded Arduino file from the codebase. The final part of the prelab was to read through the python and Arduino files and attempt to understand the functions used and how the program works. </p>
-                                    <p class="mb-4">Running the ble_arduino file reveals that the MAC address of myArtemis is c0:81:75:26:ab:64.</p>
+                                    <p class="mb-4">Running the ble_arduino file reveals that the MAC address of my Artemis is c0:81:75:26:ab:64.</p>
                                     <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/mac_address.png" alt="..." />
                                     <p class="mb-4">The codebase for this project included the demo.ipynb file and the ble_arduino.ino file. The python notebook file controls how the computer sends commands and receives messages from the Artemis. The arduino file uses BLE UUIDs, BLExCharacteristics, EStrings, and various command types to process commands on the Artemis board and interact with the computer through Bluetooth.</p>
                                     <h3><br>Task 1: ECHO</h3>
@@ -387,7 +387,7 @@
                                     <p class="mb-4">I created a program that sends a message from the computer to the Artemis and then receives an echoed reply back. I calculated the data transfer rate for replies from 5 bytes to 120 bytes, in intervals of 5 bytes, and plotted the data rate against byte size. It can be seen that this graph is essentially linear, showing that larger packets have a higher data rate. Each packet requires a certain amount of overhead to be transmitted. Smaller packets do introduce a lot of overhead because it takes more packet transmissions and more occurances of overhead to transmit a larger message. On the other hand, transmitting a single larger message reduces overhead and increases the transmission rate. </p>
                                     <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.9.1.png" alt="..." />
                                     <h3><br>Task 2 (5000+): Reliability</h3>
-                                    <p class="mb-4">The computer is still able to read all the data published when the Artemis sends data at a higher rate. I tested this by sending integers 1-500 to the computer, and the computer was still able to receive each integer without dropping any.</p>
+                                    <p class="mb-4">The computer is still able to read all the data published when the Artemis sends data at a higher rate. I tested this by sending 500 integers (0-499) to the computer, and the computer was still able to receive each integer without dropping any.</p>
                                     <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.10.png" alt="..." />
                                     
                                     <h3><br>Discussion</h3>
