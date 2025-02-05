@@ -252,7 +252,7 @@
         </footer>
         <!-- Copyright Section-->
         <div class="copyright py-4 text-center text-white">
-            <div class="container"><small>Copyright &copy; Your Website 2023</small></div>
+            <div class="container"><small>Copyright &copy; Sophia Lin 2025</small></div>
         </div>
         <!-- Portfolio Modals-->
         <!-- Portfolio Modal 1-->
@@ -265,7 +265,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Log Cabin</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 1A: Artemis</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -273,9 +273,35 @@
                                         <div class="divider-custom-line"></div>
                                     </div>
                                     <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/cabin.png" alt="..." />
                                     <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>
+                                    <!-- <h3><br>LAB 1A</h3> -->
+                                    <h3><br>Prelab</h3>
+                                    <p class="mb-4">The prelab for this section of the lab was to simply install the Arduino IDE, learn about the Artemis, and review the lab instructions. I also needed to install the CH340 driver on my Windows so my computer could recognize the board.</p>
+                                    <h3><br>Task 1: Board Connection</h3>
+                                    <p class="mb-4">The first task of the lab is to successfully connect the Artmis board up to the computer on the ArduinoIDE.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1a.1.png" alt="..." />
+                                    <h3>Task 2: Blink</h3>
+                                    <p class="mb-4">The first sample program blinks the onboard LED>. In the following video, the LED is blinking at a rate of 0.5 Hz. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/pJ4F-AFF45I" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <h3><br>Task 3: Serial</h3>
+                                    <p class="mb-4">This second sample program interacts with the serial monitor in the Arduino IDE. The program mimics the echo command, where any string that is entered into the command line will be displayed in the serial monitor. This task verifies that communication between the computer and the Artemis is functional. To obtain readable data in the serial monitor, I needed to set the baud rate to 115200.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/jQj-Ze9GNvk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <h3><br>Task 4: analogRead</h3>
+                                    <p class="mb-4">The analogRead program utilizes an onboard ADC in the Artemis device to collect data from the temperature sensor. This example outputs the temperature in raw units. In the video below, it can be seen that when blowing on the chip, the temperature increased from 32780 units to up to 33400 units.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/8Bllc2jExgs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/anaread.jpg" alt="..." /> -->
+                                    <h3><br>Task 5: Microphone Output</h3>
+                                    <p class="mb-4">The final test was with the microphone. The purpose was to output the most dominant observed frequency in real time. I tested this function with a variable frequency generator, and the microphone was able to successfully pick up and detect changes in frequency.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/ZvVDNOgNSUU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <h3><br>Task 1 (5000+): Blink LED when detect "C" note</h3>
+                                    <p class="mb-4">After interacting with a few basic functionalities of the Artemis board, we are tasked to create a program that blinks the onboard LED when a C note is detected. For the program, a large portion of the code can be derived from the microphone sample code. Two main additions I made were a no delay blink and a helper function to detect the note C.</p>
+                                    <p class="mb-4">The helper function isC() checks for if the loudest frequency is a C by checking if the frequency falls within a specific range. To account for different octaves of C, I accounted for powers of 2 multiples of the middle C frequency. This is because each C note is 2x the frequency of the C note in the previous octave.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/isC.png" alt="..." />
+                                    <p class="mb-4">Additionally, I implemented a no delay blink function so that the moment the microphone detects the note is not a C, the blink would stop. With a delay in the blink, the program would only be sensitive to respond 2 seconds after the C is played. Blink without delay is much more sensitive and responsive to changes, and can turn off the LED immediately, as soon as C note is no longer detected.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/blink_no_delay.png" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/_fxLtYkNC0k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+                                    <!--<p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>-->
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
                                         Close Window
@@ -297,7 +323,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Tasty Cake</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 1B: Bluetooth</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -305,9 +331,69 @@
                                         <div class="divider-custom-line"></div>
                                     </div>
                                     <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/cake.png" alt="..." />
                                     <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>
+                                    <!-- <h3><br>LAB 1B</h3>
+                                    <p class="mb-4">In this lab, BLE (Bluetooth Low Energy) method is used for communication between Artemis (C compiled by Arduino) and Laptop (Python running in Jupyter lab). </p> -->
+                                    <h3><br>Prelab</h3>
+                                    <p class="mb-4">The prelab for this section of the lab was to set up the virtual environment. I needed to install python on my device, activate the virtual environment, and then install the necessary packages. I downloaded the lab codebase onto my project directory, and then started the Jupyter server, where all the python code for this lab was written. I also set up the Artemis board with the downloaded Arduino file from the codebase. The final part of the prelab was to read through the python and Arduino files and attempt to understand the functions used and how the program works. </p>
+                                    <p class="mb-4">Running the ble_arduino file reveals that the MAC address of myArtemis is c0:81:75:26:ab:64.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/mac_address.png" alt="..." />
+                                    <p class="mb-4">The codebase for this project included the demo.ipynb file and the ble_arduino.ino file. The python notebook file controls how the computer sends commands and receives messages from the Artemis. The arduino file uses BLE UUIDs, BLExCharacteristics, EStrings, and various command types to process commands on the Artemis board and interact with the computer through Bluetooth.</p>
+                                    <h3><br>Task 1: ECHO</h3>
+                                    <p class="mb-4">The ECHO function sends a string from the computer to the Artemis, and the board sends a modified message back. In this case, the returned messages will have the form: "Sophia says -> [message] :)". The string modification is done in the Arduino code, before sending the message back to the computer.</p>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." /> -->
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." />
+                                    <p class="mb-4">On the computer side, the following is how the command is sent and the message is receieved.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo.png" alt="..." />
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/2-1-3.png" alt="..." /> -->
+                                    <h3><br>Task 2: SEND_THREE_FLOATS</h3>
+                                    <p class="mb-4">The SEND_THREE_FLOATS function sends three floats from the computer to the Artemis. These three floats are then extracted onto the serial monitor of the Arduino IDE.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/send_three_floats.png" alt="..." />
+                                    <p class="mb-4">The following show how the function is called from the python script, and how the information is received on the Arduino serial monitor.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.2.1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.2.2.png" alt="..." />
+                                    <h3><br>Task 3: GET_TIME_MILLIS</h3>
+                                    <p class="mb-4">The GET_TIME_MILLIS function outputs the time in milliseconds and sends it from the Artemis to the computer. </p>
+                                    <p class="mb-4">On the Arduino side:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/get_time_millis.png" alt="..." />
+                                    <p class="mb-4">On the Python side:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.3.1.png" alt="..." />
+                                    <h3><br>Task 4: Notification Handler</h3>
+                                    <p class="mb-4">The purpose of the notification handler is to process and receive strings without having to manually call the receive_string function each time. The callback function is able to extract time and temperature data and create two arrays of the correponding information.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.4.1.png" alt="..." />
+                                    <h3><br>Task 5: Real Time Notification Handler</h3>
+                                    <p class="mb-4">To determine how fast messages can be sent, I created a loop that continuously sent the time in milliseconds for 5 seconds.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uqD20spxfcw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">I was able to send 168 messages in 5 seconds, which is a data transfer rate of 33.6 messages per second.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.5.1.png" alt="..." />
+                                    <p class="mb-4">On the Arduino side:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.5.3.png" alt="..." />
+                                    <p class="mb-4">On the Python side:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.5.2.png" alt="..." />
+                                    <h3><br>Task 6: Array Time Stamps, SEND_TIME_DATA</h3>
+                                    <p class="mb-4">Modifying the loop from Task 5, the time in millis is now stored in a global array instead of being sent directly back to the computer.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/array_time_millis.png" alt="..." />
+                                    <p class="mb-4">There is a separate function called SEND_TIME_DATA with the purpose of looping through the array and sending each individual time data back to the computer. After each element in the array is sent, a counter is incremented. The counter is printed to the serial monitor at the end when the entire array is sent, to confirm that all timestamps were sent to the computer.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/send_time_data.png" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Qm0UK8kHo7g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <h3><br>Task 7: Array Time and Temp, GET_TEMP_READINGS</h3>
+                                    <p class="mb-4">In addition to time data, the temperature data at the corresponding time is also collected. Both groups of data are stored in an array in Arduino and then the function GET_TEMP_READINGS loops through both arrays and sends corresponding time and temp elements together to the computer. The notification handler in python then extracts both time and temperature data from received string into two lists.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/get_temp_readings.png" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/v3RuunizBp0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <h3><br>Task 8: Method Comparison</h3>
+                                    <p class="mb-4">In the first method, where data is sent to the computer one at a time, new data is able to reach the computer side sooner. However, this process is limited by the data transmmission rate of Bluetooth. The second method of storing information in an array first and then transmitting later is much faster in the sense that data points can be collected much closer together in time. There were many points in my arrays that were collected within the same millisecond. The downside to this method is that data arrival to the computer in real time will be slightly delayed, since the program needs to collected all the data into an array first before sending the computer any information.</p>
+                                    <p class="mb-4">If the Artemis can store 384 kB of RAM. Assuming that each datapoint can be represented by a float (4 bytes), the maximum number of datapoints that can be sent is 96000.</p>
+                                    <h3><br>Task 1 (5000+): Effective Data Rate And Overhead</h3>
+                                    <p class="mb-4">I created a program that sends a message from the computer to the Artemis and then receives an echoed reply back. I calculated the data transfer rate for replies from 5 bytes to 120 bytes, in intervals of 5 bytes, and plotted the data rate against byte size. It can be seen that this graph is essentially linear, showing that larger packets have a higher data rate. Each packet requires a certain amount of overhead to be transmitted. Smaller packets do introduce a lot of overhead because it takes more packet transmissions and more occurances of overhead to transmit a larger message. On the other hand, transmitting a single larger message reduces overhead and increases the transmission rate. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.9.1.png" alt="..." />
+                                    <h3><br>Task 2 (5000+): Reliability</h3>
+                                    <p class="mb-4">The computer is still able to read all the data published when the Artemis sends data at a higher rate. I tested this by sending integers 1-500 to the computer, and the computer was still able to receive each integer without dropping any.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.10.png" alt="..." />
+                                    
+                                    <h3><br>Discussion</h3>
+                                    <p class="mb-4">Overall, this lab had many components that provided a good introduction to how to use a microcontroller, interact with some of its peripherals, and use Bluetooth to communicate between the Artemis device and the computer. I became more familiar with Jupyter Labs and learned how to interface between Arduino and Python codes.</p>
+                                    
+                                    <!--<p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>-->
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
                                         Close Window
