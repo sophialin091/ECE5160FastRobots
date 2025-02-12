@@ -94,7 +94,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/circus.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab2/components-of-inertial-measurement-unit.jpg" alt="..." />
                         </div>
                     </div>
                     <!-- Portfolio Item 4-->
@@ -415,7 +415,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Circus Tent</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 2: IMU</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -423,9 +423,123 @@
                                         <div class="divider-custom-line"></div>
                                     </div>
                                     <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/circus.png" alt="..." />
                                     <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>
+                                    <h3><br>Set up the IMU</h3>
+                                    <!-- <p class="mb-4">The prelab for this section of the lab was to set up the virtual environment. I needed to install python on my device, activate the virtual environment, and then install the necessary packages. I downloaded the lab codebase onto my project directory, and then started the Jupyter server, where all the python code for this lab was written. I also set up the Artemis board with the downloaded Arduino file from the codebase. The final part of the prelab was to read through the python and Arduino files and attempt to understand the functions used and how the program works. </p> -->
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/imu-setup.jpg" alt="..." />
+                                    <p class="mb-4">The AD0_VAL definition in the code represents the last bit of the peripheral device's I2C address. This address is used to differentiate which commands are being sent from the microcontroller to which specific peripheral. By default, this value is set to 1. This number can also be set to 0 to change the I2C address. This can be useful for example, if there are two of the exact same IMUs, and you need to communicate with each separately. </p>
+                                    <p class="mb-4">In the following video, it can be seen that the program starts with a blinking of the blue on board LED. The accelerometer measures change in linear acceleration, while the gyroscope measures the angular velocity of the IMU. As the acceleration along a certain axis changes, the value of the accelerometer will change with it. When I wiggle the IMU back and forth along a certain axis, it can be seen on the Serial Plotter that the motion is captured by the accelerometer. I can also see that the numbers output of the gyroscope vary as I change how fast I am turning the board.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/2pCFzME6Qnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    <!-- ACCELEROMETER -->
+                                    <h3><br>ACCELEROMETER</h3>
+                                    
+                                    <h3><br>Accelerometer Roll, Pitch Data</h3>
+                                    <p class="mb-4">The two following formulas were used to compute roll and pitch angles from accelerometer values.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-formula.png" alt="..." />
+                                    <p class="mb-4">To achieve outputs of {-90,0,90} pitch and roll, I aligned the IMU with edges on my laptop keyboard. Although not the most reliable anchor, it can be seen that the angles displayed in the serial monitor are approximately the desired angles. This can also be seen on the serial plotter. This means that the accelerometer has pretty good accuracy, with a tolerance of only a few degrees.  </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/wBnpkHDIXd4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." />
+                                    <p class="mb-4">On the computer side, the following is how the command is sent and the message is receieved.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/2-1-3.png" alt="..." /> -->
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-arduino.png" alt="..." />
+                                    
+
+                                    <h3><br>Fourier Transform</h3>
+                                    <p class="mb-4">The following is an example of roll from the accelerometer. It can be seen that in the time domain graph, there exists some noise. By conducting an FFT, it is more obvious that there are other noise frequencies present in the system. I chose a cutoff frequency of 10 Hz because according to the graph, most of the larger peaks were at the lower end of the frequency range. I wanted to preserve wanted frequencies while muting out unwanted noise. Cutoff frequency affects the output in that if the frequency is too low, wanted signals might be excluded. If the cutoff frequency is too high, there may still be too much noise present.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/roll_time_noise.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/roll_frequency_noise.png" alt="..." />
+                                    <p class="mb-4">Python FFT Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/fft-code.png" alt="..." />
+                                    
+                                    <h3><br>Low Pass Filter</h3>
+                                    <p class="mb-4">The following formula was used to evaluate low pass filtered data points. The value of alpha was determined by performing T/(T+RC), where T = 1/sample_rate and RC = 1/(2*pi*cutoff_frequency). Using a sample rate of about 200, and a cutoff frequency of 10 Hz, my alpha value for the filter was about 0.24.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/lpf-formula.png" alt="..." />
+                                    
+                                    <p class="mb-4">I implemented a low pass filter for the accelerometer data. It can be seen in the comparison graphs of raw data vs filtered data for roll and pitch that there is less random noise presence in the filtered line. It can also be seen in the FFT of the pitch that the peaks on the filtered system are less in amplitude than that of the raw data.</p>
+                                    <p class="mb-4">Raw vs LPF: Time Domain</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/roll_lpf.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-pitch-time.png" alt="..." />
+                                    <p class="mb-4">Raw vs LPF: Frequency Domain:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-pitch-fft.png" alt="..." />
+                                    <p class="mb-4">Knocking on the table:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/table-roll-time.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/table-roll-f.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/table-time.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/table-f.png" alt="..." />
+                                    
+                                    
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/lpf-arduino.png" alt="..." />
+                                    
+                                    <h3><br>GYROSCOPE</h3>
+
+                                    <h3><br>Gyroscope vs Accelerometer</h3>
+                                    <p class="mb-4">The following formula was used to derive angle measurements from gyroscope data:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/gyro-formula.png" alt="..." />
+                                    <p class="mb-4">With this formula, the following graph was generated, with roll, pitch, and yaw data from the gyroscope.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/gyro-all.png" alt="..." />
+                                    <p class="mb-4">The two graphs below compare the data for roll and pitch from the accelerometer and the gyroscope.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/gyro-roll.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/gyro-pitch.png" alt="..." />
+                                    <p class="mb-4">It can be seen that the gyroscope data is less noisy than the accelerometer. Additionally, in the motion test that I ran, I tilted each x, y, and z axes once. This means that there should be only one peak for roll/pitch/yaw in the entire duration of the test. It can be seen that the accelerometer has more than one large peak, while the gyroscope has only the intended peak. This is why for the complementary filter I decided to choose a low alpha value. </p>
+                                    <p class="mb-4">An increase in sampling frequency improves the accuracy of the data.</p>
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/gyro-arduino.png" alt="..." />
+                                    
+                                    <h3><br>Complementary Filter</h3>
+                                    <p class="mb-4">The following formula is used to implement a complementary filter. This filter is essentially a weighted average of the data from the gyroscope and the accelerometer. An alpha value is chosen so that if this value is low, the filtered data would be more similar to the gyroscope data, and if alpha is large, the filtered data would be more like the accelerometer data. I chose a low alpha value so that quick vibrations from the accelerometer are ignored but also the drift from the gyroscope is compensated for. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/comp-filter-formula.png" alt="..." />
+                                    
+                                    <p class="mb-4">Graphs of Roll and Pitch comparing accelerometer, gyroscope, and complementary filtered data:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/roll_comp.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/pitch_comp.png" alt="..." />
+                                    
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/comp-arduino.png" alt="..." />
+                                    
+                                    
+                                    <!-- <h3><br>Task 1 (5000+): Effective Data Rate And Overhead</h3>
+                                    <p class="mb-4">I created a program that sends a message from the computer to the Artemis and then receives an echoed reply back. I calculated the data transfer rate for replies from 5 bytes to 120 bytes, in intervals of 5 bytes, and plotted the data rate against byte size. It can be seen that this graph is essentially linear, showing that larger packets have a higher data rate. Each packet requires a certain amount of overhead to be transmitted. Smaller packets do introduce a lot of overhead because it takes more packet transmissions and more occurances of overhead to transmit a larger message. On the other hand, transmitting a single larger message reduces overhead and increases the transmission rate. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.9.1.png" alt="..." />
+                                    <h3><br>Da</h3>
+                                    <p class="mb-4">The computer is still able to read all the data published when the Artemis sends data at a higher rate. I tested this by sending 500 integers (0-499) to the computer, and the computer was still able to receive each integer without dropping any.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.10.png" alt="..." /> -->
+                                    
+                                    
+                                    <h3><br>SAMPLE DATA</h3>
+
+                                    <h3><br>Main Loop Execution</h3>
+                                    <p class="mb-4">After removing delays and print statements from the code, I was able to sample 1553 data points in 5 seconds. That is a sampling rate of about 310 messages per second. The main loop on the Artemis does run faster than the IMU produces new values because the Artemis does not have to wait for the IMU to be ready with data to continue with the loop.</p>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.4.1.png" alt="..." /> -->
+                                    
+                                    <h3><br>Data Storage</h3>
+                                    <p class="mb-4">I thought it would make more sense to create separate arrays for each type of IMU data. I had 9 arrays in total, one for each: accelerometer roll and pitch (raw and LPF), gyroscope roll, pitch, and yaw, and complementary filter roll and pitch. I thought this made the most sense because it would be easy to compile corresponding data to be sent together through BLE to the computer. It is also easier to keep track of which data points correspond to what data type. I used floats to store my data because they have more resolution than ints and take up less storage than doubles. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/array-code.png" alt="..." />
+                                    <p class="mb-4">This image shows the population of the 5 accelerometer and gyroscope arrays containing raw data. The remaining 4 filtered data arrays are populated in the LPF and complementaryFilter helper functions.</p>
+
+                                    <p class="mb-4">I had 9 arrays with IMU and assuming one array for timestamps, that is 10 total arrays. With each array consisting of floats, that is 4 bytes per sample. 384 KB / 4 B = 96000 samples can be stored in total. Since I am using 10 arrays, 9600 elements can be stored in each array at max. Approximating sample rate to be about 310 samples/second, it would take 9600 samples (with each sample having 10 float data points) / 310 samples/second = 31 seconds to use up the available memory. </p>
+                                    <p class="mb-4">My code was able to capture 5 seconds worth of IMU data and output 1553 datapoints. These datapoints were then sent over to the computer via BLE. The data was extracted into arrays and then made into graphs, like the ones for Gyroscope and Complementary Filtering.</p>
+                                    <p class="mb-4">This picture shows that after 5s of data is sent over from the Artemis, I checked the length of the arrays that were sent. This verifies that the entire set of data was successfully sent over via BLE.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/send-data-length.png" alt="..." />
+                                    
+                                    <h3><br>Record a Stunt!</h3>
+                                    <p class="mb-4">I played around a bit with the RC car and recorded a video of it driving forwards and backwards, doing flips, rotating in place, and rotating while translating.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/VZbrhm8PdKs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." />
+                                    <p class="mb-4">On the computer side, the following is how the command is sent and the message is receieved.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo.png" alt="..." /> -->
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/2-1-3.png" alt="..." /> -->
+                                    
+                                    <h3><br>Discussion</h3>
+                                    <p class="mb-4">Overall, this lab was a good introduction on how to use IMU, and the components nested within. I learned how to filter out noise and vibrations, while also compensating for sensor drifting. I worked with Steven Sun and Benjamin Liao, in order to determine the best method to implement FFTs in python, as well as how to best test the IMU so that relevant data can be seen in the graphs.</p>
+                                    
+                                    <!--<p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>-->
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
                                         Close Window
