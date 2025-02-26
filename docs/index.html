@@ -103,7 +103,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/game.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab3/tof.jpg" alt="..." />
                         </div>
                     </div>
                     <!-- Portfolio Item 5-->
@@ -500,21 +500,11 @@
                                     
                                     <p class="mb-4">Arduino Code:</p>
                                     <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/comp-arduino.png" alt="..." />
-                                    
-                                    
-                                    <!-- <h3><br>Task 1 (5000+): Effective Data Rate And Overhead</h3>
-                                    <p class="mb-4">I created a program that sends a message from the computer to the Artemis and then receives an echoed reply back. I calculated the data transfer rate for replies from 5 bytes to 120 bytes, in intervals of 5 bytes, and plotted the data rate against byte size. It can be seen that this graph is essentially linear, showing that larger packets have a higher data rate. Each packet requires a certain amount of overhead to be transmitted. Smaller packets do introduce a lot of overhead because it takes more packet transmissions and more occurances of overhead to transmit a larger message. On the other hand, transmitting a single larger message reduces overhead and increases the transmission rate. </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.9.1.png" alt="..." />
-                                    <h3><br>Da</h3>
-                                    <p class="mb-4">The computer is still able to read all the data published when the Artemis sends data at a higher rate. I tested this by sending 500 integers (0-499) to the computer, and the computer was still able to receive each integer without dropping any.</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.10.png" alt="..." /> -->
-                                    
-                                    
+                                   
                                     <h3><br>SAMPLE DATA</h3>
 
                                     <h3><br>Main Loop Execution</h3>
                                     <p class="mb-4">After removing delays and print statements from the code, I was able to sample 1553 data points in 5 seconds. That is a sampling rate of about 310 messages per second. The main loop on the Artemis does run faster than the IMU produces new values because the Artemis does not have to wait for the IMU to be ready with data to continue with the loop.</p>
-                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/lab1b.4.1.png" alt="..." /> -->
                                     
                                     <h3><br>Data Storage</h3>
                                     <p class="mb-4">I thought it would make more sense to create separate arrays for each type of IMU data. I had 9 arrays in total, one for each: accelerometer roll and pitch (raw and LPF), gyroscope roll, pitch, and yaw, and complementary filter roll and pitch. I thought this made the most sense because it would be easy to compile corresponding data to be sent together through BLE to the computer. It is also easier to keep track of which data points correspond to what data type. I used floats to store my data because they have more resolution than ints and take up less storage than doubles. </p>
@@ -529,17 +519,10 @@
                                     <h3><br>Record a Stunt!</h3>
                                     <p class="mb-4">I played around a bit with the RC car and recorded a video of it driving forwards and backwards, doing flips, rotating in place, and rotating while translating.</p>
                                     <iframe width="560" height="315" src="https://www.youtube.com/embed/VZbrhm8PdKs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    
-                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo_arduino.png" alt="..." />
-                                    <p class="mb-4">On the computer side, the following is how the command is sent and the message is receieved.</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab1/echo.png" alt="..." /> -->
-                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/2-1-3.png" alt="..." /> -->
-                                    
+                                   
                                     <h3><br>Discussion</h3>
                                     <p class="mb-4">Overall, this lab was a good introduction on how to use IMU, and the components nested within. I learned how to filter out noise and vibrations, while also compensating for sensor drifting. I worked with Steven Sun and Benjamin Liao, in order to determine the best method to implement FFTs in python, as well as how to best test the IMU so that relevant data can be seen in the graphs.</p>
                                     
-                                    <!--<p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>-->
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
                                         Close Window
@@ -561,7 +544,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Controller</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 3: Time of Flight Sensors</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -569,13 +552,100 @@
                                         <div class="divider-custom-line"></div>
                                     </div>
                                     <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/game.png" alt="..." />
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/game.png" alt="..." /> -->
                                     <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>
-                                    <button class="btn btn-primary" data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Close Window
-                                    </button>
+                                    <h3><br>Prelab</h3>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." />
+                                    <p class="mb-4">The I2C address of the time of flight sensors is programmable but the default address is 0x52. The last bit of the address determines whether the controller is reading or writing information to the peripheral. A 0 indicates read and 1 indicates write.</p>
+                                    <p class="mb-4">To control two ToF individually, I think it a better idea to change the address of one sensor programically. This allows for control of the sensors better in sync and minimizes the delay between the two.  </p>
+                                    <p class="mb-4">The two sensors will be placed one at the front of the car and one at the rear end. If the car is moving fast and there is a small obstable directly to the sides of the car then the sensors might miss it.</p>
+                                    <p class="mb-4">Below is a block diagram of the setup for this lab. There are 2 ToF sensors and 1 IMU connected to the Artemis via the QWIIC breakout board. The Artemis is then connected to the computer.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/block_diagram.png" alt="..." />
+                                    
+                                    <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/2pCFzME6Qnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
+                                    
+                                    <!-- TASKS -->
+                                    <h3><br>TASKS</h3>
+                                    
+                                    <h3><br>Powering Artemis with a Battery</h3>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/battery.JPG" alt="..." />
+                                    <p class="mb-4">In lab, I soldered a JST connector to a 700 mAh battery. I connected the battery to the Artemis board and verified that the board was able to run and receive power without being connected to the computer.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/battery_only.JPG" alt="..." />
+                                    <p class="mb-4">Below is a video of the Artemis sending BLE messages back and forth between my laptop while only being powered by the battery. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/QivZAmC3Ec4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    <!-- <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-arduino.png" alt="..." />
+                                     -->
+
+                                    <h3><br>Single ToF Sensor</h3>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/tof_setup.jpeg" alt="..." />
+                                    <p class="mb-4">I soldered a QWIIC connect cable to the pins of the ToF sensor, with the blue wire being SDA and the yellow wire being SCL. After connecting a single ToF sensor to the Artemis via the QWIIC breakout board, I ran the example code Wire_I2C and saw an I2C address of 0x29. This is unexpected because the I2C address of the ToF sensor is 0x52 according to the datasheet. However, it still makes sense because in 8 digit binary, 0x52 is 01010010. 0x29 represents the first 7 static digits (0101001) of the I2C address. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/qwiic.jpeg" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/wire-i2c-example.png" alt="..." />
+                                    <!-- <p class="mb-4">Python FFT Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/fft-code.png" alt="..." /> -->
+                                    
+                                    <h3><br>ToF Sensor Modes</h3>
+                                    <p class="mb-4">The ToF sensor has 3 distance modes: short, medium, and long. The short mode has the lowest distance range but the best ambient immunity, meaning it is the best at detecting the desired target signal while minimizing interference from the surrounding environment. The long distance mode is able to operate with the largest range of distances but is more susceptible to environmental interference. The medium mode is a compromise of the two extremes. Given the small size and speed of the robot car, it does not need to sample large distances in very short amounts of time. Thus, the short mode with a maximum distance of 1.3 m but with better ambient immunity would be the best option. </p>
+                                    <h3><br>ToF Sensor Testing</h3>
+                                    <p class="mb-4">To test the absolute range of the sensor in short distance, I positioned the ToF sensor facing the ceiling. The maximum value I could get from the ToF sensor was about 7 ft before it gives 0.0. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/q1hjAFAq488" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Although the sensor can still take measurements until 7 ft, the accuracy of the sensor drops close to the limit of the short mode distance (1.3 m) so I took distance measurements at 10 cm intervals to observe the behavior. It can be seen in the graph below that at distances less than 1300 mm, the ToF sensor measurements are pretty close to the expected value (within 10 mm). However, as distances increased beyond 1300 mm, the accuracy dropped quickly. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/data_setup.jpeg" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/sensor_accuracy_range.png" alt="..." />
+                                    <p class="mb-4">The following is a closer look at the accuracy of the ToF sensor measurements.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/jH6CxDQyffk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Arduino code to send ToF data to computer for graphing: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/send_tof_data.png" alt="..." />
+                                    <p class="mb-4">To test for repeatability, I kept the sensor a certain distance from the wall and took 100 measurements. I plotted these measurements and observed that the difference between the largest and smallest measurement was 4 mm. This shows that the sensor has a pretty good repeatability, and doesnt deviate too much between measurements. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/sensor_repeatability.png" alt="..." />
+                                    <p class="mb-4">To calculate ranging time, I took the timestamp in ms before gathering any data points, took 100 sensor measurements, and then got the time stamp again at the end. I calculated the difference between the two time stamps and averaged it over 100 data points. It takes about 51.52 ms to gather each data point, or a rate of about 19.4 measurements per second. </p>
+                                    <p class="mb-4">Arduino Code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/ranging_time.png" alt="..." />
+                                    
+                                    <h3><br>Two ToF Sensors</h3>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/final.jpeg" alt="..." />
+
+
+                                    <p class="mb-4">To configure the I2C address of the second ToF sensor, I utilized the XSHUT pin. I soldered a wire between the XSHUT pin on the ToF sensor and the A2 pin on the Artemis. To change the I2C address, I shut off one ToF sensor, programmed the other sensor to have an address of 0x50, and then turned the off sensor back on. This way the two ToF sensors have different I2C addresses of 0x50 and 0x52 and it would be possible to communicate with both sensors simultaneously. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/tof2.jpeg" alt="..." />
+                                    <p class="mb-4">I confirmed that both the ToF sensors had different I2C addresses and were able to output distance measurement data.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/2-tof-data.png" alt="..." />
+                                    <p class="mb-4">Next I wrote loop that prints out the timestamp as fast as possible and only prints messages from the ToF sensors when both have ready data. The loop runs about once every 6 ms, or 167 Hz. It takes about 68 ms for both ToF sensors to have new ready data. It is clear that the loop runs much faster than the ToF sensor data being ready, and the two ToF sensor data is the limiting factor.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/2sensor-time.png" alt="..." />
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/2time-loop-code.png" alt="..." />
+                                    
+                                    <h3><br>ToF and IMU</h3>
+                                    <p class="mb-4">Once I connected all three sensors (2 ToF and 1 IMU) to the Artemis via the breakout board, I recorded data for 8 seconds. I did one rotation each in the directions roll, pitch, and yaw. Then I took each ToF and waved my hand in front of it. It can be seen that each IMU plot has one large spike and the ToF plots each have a section of oscillations at the end. I collected the data in Arduino and sent it to my computer via BLE. The notification handler in python parsed the data into arrays for plotting.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/imu-tof-ble.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/2tof-plot.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/imu-plot.png" alt="..." />
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/ble-code1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/ble-code2.png" alt="..." />
+                                    
+                                    <h3><br>Additional 5000+ Tasks</h3>
+                                    
+                                    <h3><br>Various IR Sensors</h3>
+                                    <p class="mb-4">Some IR sensors include the amplitude-based IR sensor, the IR triangulation sensor, and the IR time of flight sensor. The amplitude-based sensor is used for applications of short distances (<10 cm). This sensor is cheap ($0.50 USD), has a small form factor, and high sample rate. However, limitations include dependence on target reflectivity and high sensitivity to high ambient light. The IR triangulation sensor works < 1m. It has the benefit of being insensitive to surface color and texture. However, it is more expensive, bulky, sensitive to high ambient light, and has a low sampling rate. Finally, the time of flight sensor works for a larger range of 0.1 - 4 m. It has a small form factor and is insensitive to surface color, texture, and ambient light. It is more expensive than the amplitude-based sensor, has complicated processing, and also a low sample rate.   </p>
+
+                                    <h3><br>Color and Texture Sensitivity</h3>
+                                    <p class="mb-4">In order to isolate the variable to the qualities of object in the distance, I did each test twice: once with ToF 1 with Object 1 and ToF 2 with Object 2, and once where the objects were swapped. This is to make sure that the difference in results was not due to inherent differences in accuracy among the ToF sensors. I put objects 50 mm away from each sensor. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/color-setup.jpeg" alt="..." />
+                                    <p class="mb-4">To test sensitivity against color, I used a white box and a black box. They had a similar texture and were opposites in color. It can be seen from the graphs that the sensors responded better to the black box, as the values measured were closer to 50 mm.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/color1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/color2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/texture-setup.jpeg" alt="..." />
+                                    <p class="mb-4">To test sensitivity against texture, I used a white box and a white towel. They had the same color and were different textures. It can be seen from the graphs that the sensors responded better to the white towel, as the values measured were closer to 50 mm.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/texture1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/texture2.png" alt="..." />
+                                    <p class="mb-4">It can be seen that even with the slight variations due to color or texture, the measurements were still fairly accurate and still within a 10 mm deviation.</p>
+
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">I used Nila Narayan's website as a guide on how to solder the XSHUT pin to the Artemis.</p>
+                                    
                                 </div>
                             </div>
                         </div>
