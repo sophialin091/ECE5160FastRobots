@@ -112,7 +112,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/safe.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab4/polulu.jpg" alt="..." />
                         </div>
                     </div>
                     <!-- Portfolio Item 6-->
@@ -646,6 +646,10 @@
                                     <h3><br>References</h3>
                                     <p class="mb-4">I used Nila Narayan's website as a guide on how to solder the XSHUT pin to the Artemis.</p>
                                     
+                                    <button class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="fas fa-xmark fa-fw"></i>
+                                        Close Window
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -663,7 +667,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Locked Safe</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 4: Motors and Open Loop Control</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -671,9 +675,90 @@
                                         <div class="divider-custom-line"></div>
                                     </div>
                                     <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/safe.png" alt="..." />
                                     <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>
+                                    <h3><br>Prelab</h3>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
+                                    <p class="mb-4">Below is a block diagram of the connections between the Artemis, the batteries, the motor drivers, and the motors. The inputs of the motor drivers are connected to the Artemis and the output of the motor drivers are connected to the motor. This makes sense because the motor driver will take in a PWM signal and ten output a corresponding voltage behavior that will cause the motors to spin. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/lab4diagram.png" alt="..." />
+                                    <p class="mb-4">It is better to have to separate batteries for the Artemis and the two motors. This is because the motors drain the battery quickly and it would be easier to recharge a separate motor battery than to disable the entire car because the Artemis is also not powered. Additionally, the motors draw a lot of current, which could result in unstabilities on the Artemis side if the two were connected to the same battery. </p>
+                                    
+                                    <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/2pCFzME6Qnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
+                                    
+                                    <!-- TASKS -->
+                                    <h3><br>TASKS</h3>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/motor_drivers_setup.JPG" alt="..." />
+                                    
+                                    <h3><br>Confirming PWM Signals</h3>
+                                    
+                                    <p class="mb-4">After soldering together the motor drivers to the Artemis, I connected power to the system using the power supply.   </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/power_supply_setup.JPG" alt="..." />
+                                    <p class="mb-4">I chose a voltage on the power supply that is close to the output voltage of the battery (3.7 V). I figured that would best simulate how well the motors would perform when plugged into the actual battery. This voltage is well below the maximum voltage rating of the motor driver so it is safe to use. </p>
+                                    <p class="mb-4">To test the soldered motor drivers and their connection to the Artemis, I wrote the following code in Arduino:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/silly_code.png" alt="..." />
+                                    <p class="mb-4">I connected the motor driver outputs to two different channels on the oscilloscope and made sure that I was seeing the correct PWM signals in both. I first started by testing a single PWM value to check that I could get a signal at all. Then I swept through the range of possible PWM values (0-255) to make sure that the motor driver could detect the full range of signals. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/silly1.JPG" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/silly2.JPG" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/2ibc_FToUSk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    <!-- 
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-arduino.png" alt="..." />
+                                     -->
+                                    <h3><br>Connecting to the Motors</h3>
+                                    <p class="mb-4">After checking that the motor drivers are able to successfully receive PWM signals from the Artemis, I soldered the outputs of the motor drivers to the terminals of the two motors. I wrote a code in Arduino to test that the wheels are spinning in response to the PWM signals. </p>
+                                    <p class="mb-4"> At first I tested spinning one set of wheels. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/FqsdtZRewlQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4"> Then I wanted to check that both sets of wheels could turn individually, forwards and backwards. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Z3M0S4Rw_Qs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Arduino Code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/motor_code.png" alt="..." />
+                                    
+                                    <h3><br>Battery Power</h3>
+                                    <p class="mb-4">After confirming the motors run on the power supply, I hooked up the motors to the battery instead. Similarly, I first tested that one of the motors were able to run before testing both motors simultaneously. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/8fA2f_nVxbo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/BFj_YRRGGSA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">After verifying that both motors run on battery, I secured the components into the car on the ground and ran it for 5 seconds. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/car.jpg" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/lTeaBUCcXS8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <!-- <p class="mb-4">Python FFT Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/fft-code.png" alt="..." /> -->
+                                    
+                                    <h3><br>PWM Lower Limit</h3>
+                                    <p class="mb-4">After experimentally changing the PWM sent to the motors, I found that for my car, the PWM value for which my robot moves forward is about 27. For on-axis turns, the PWM value is higher, at about 120. At 120, it can be seen that the car is attempting to very slowly make a turn, even though only one pair of wheels may move at a time. When I raised the PWM a bit higher to 150, it can be seen that all 4 wheels are now able to spin together. </p>
+                                    <p class="mb-4">Forward at PWM = 27:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/3Pd9-Dhdme8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Turn at PWM = 120:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/fAIR2tjmINw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Turn at PWM = 150:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/fhm3vmsGtYQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    
+                                    
+                                    <h3><br>Calibration</h3>
+                                    <p class="mb-4">When running the car on the ground, I noticed that the car was driving slightly towards the left. This meant that the right wheels were driving faster than the left. Thus I experimentally found a constant multiplier that reduced the PWM of the right wheels that made the car drive straight. This constant turned out to be 0.88. I also added a slight delay of 50 ms because I noticed that one set of wheels were reacting before the other. I put tape on the "starting line" and then lined up my robot behind it. There is another piece of tape 6 squares (6 feet) away. It can be seen in the video that after calibration, the robot stands over the ending piece of tape at the end of the test. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/rWWFVD2gxzQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Arduino Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/calibration_code.png" alt="..." />
+                                    
+                                    <h3><br>Open Loop Control</h3>
+                                    <p class="mb-4">Finally, for open loop control, I ran a repeated combination of the robot going forward and then turning.</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/h0ZNycpWPnU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Arduino Code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/open_loop_code.png" alt="..." />
+                                    
+                                    <h3><br>Additional 5000+ Tasks</h3>
+                                    
+                                    <h3><br>analogWrite</h3>
+                                    <p class="mb-4"> According to the PWM oscilloscope graphs, the PWM frequency is about 182.8 Hz. This frequency is adaequately fast for these motors because experimentally, I can see that the motors are reacting to the PWM signals that they are receiving. Manually configuring the timers to generate a faster PWM signal could allow for finer control of the motor as well as greater stability.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/silly1.JPG" alt="..." />
+
+                                    <h3><br>Overcoming Static vs Kinetic Friction</h3>
+                                    <p class="mb-4">From previously, I found that the lower PWM limit to keep the robot in motion in a straight line is 27. In my Arduino Code, I set the PWM to 27 for the first two seconds to overcome static friction. Then I was able to lower the PWM to 26 and have it run at the slowest steady state speed. I also tried PWM = 25 and the robot was able to move for a bit but eventually stopped soon after. I figured that could not count as steady state motion. Thus I concluded that PWM = 27 is the lowest PWM to overcome static friction and PWM = 26 is the lowest PWM to maintain the slowest steady state speed. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab4/kinetic.png" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/xWXrwiDCQys" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">I used Nila Narayan's website as a guide to how to solder the pins together on the motor drivers, as well as which pins on the Artemis to avoid using (PWM incompatible).</p>
+                                    
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
                                         Close Window
