@@ -121,7 +121,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/submarine.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab5/pid.jpg" alt="..." />
                         </div>
                     </div>
                 </div>
@@ -780,7 +780,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Submarine</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 5: Linear PID Control and Linear Interpolation</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -788,9 +788,102 @@
                                         <div class="divider-custom-line"></div>
                                     </div>
                                     <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." />
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." /> -->
                                     <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit soluta, eos quod consequuntur itaque. Nam.</p>
+                                    <!-- Portfolio Modal - Text-->
+                                    <h3><br>Prelab</h3>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
+                                    <p class="mb-4">I was able to send and receive data over Bluetooth by mainly following the code used in Lab 1. On the Arduino side, I added another case command called PID. This function took in 3 float values: Kp, Ki, and Kd. It would send these three floats back to the Artemis and populate the corresponding variables. I did this so that I could tune my control without having to reupload the Arduino code to the Artemis every time. I called ble.send_command(CMD.PID, "Kp|Ki|Kd") from my computer to run the PID. On the Python side, I modified the notification handler so that it would extrapolate all the data sent over into arrays so that I can create graphs with the data.  </p>
+                                    <p class="mb-4">Sending PID Command in Python: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/ble_python.png" alt="..." />
+                                    <p class="mb-4">Receiving PID Gains in Arduino: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/float_ble_arduino.png" alt="..." />
+                                    <p class="mb-4">Sending Controller Data in Arduino: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/ble_arduino.png" alt="..." />
+                                    
+                                    <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/2pCFzME6Qnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
+                                    
+                                    <!-- TASKS -->
+                                    <h3><br>TASKS</h3>
+                                    
+                                    <h3><br>PID Tuning</h3>
+                                    <p class="mb-4">I tuned my PID controller by tuning Kp first, then Kd, and then lastly Ki. I tuned my controller in this order because it is typical to start with tuning the proportional gain. I chose to tune Kp in the range of 0.01 - 0.1, given the speed and distance the robot is travelling at.  After the robot seemed to eventually reach a steady state close enough to the setpoint, I tuned Kd so that the robot would slow down more as it approached the goal. Finally, I set a small Ki value because my robot did not have big issues with steady state error at this point. My final coefficient values for the simple setup were: Kp = 0.25, Ki = 5e-4, Kd = 0.09. </p>
+                                    
+                                    <p class="mb-4">Arduino Code for PID Control and Motor Input Calculation: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_code1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_code2.png" alt="..." />
+                                    <p class="mb-4">The suggested PWM calculated by PID utilized this formula, where dt was the time between two consecutive ToF readings. :  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_formula.png" alt="..." />
+                                    <p class="mb-4">I included deadband compensation in my PWM value by adding 27 to the PWM calculated by adding the PID terms. This PWM limit value was determined in Lab 4. In my controller, I also set a limit to the PWM value so that the robot can travel at a maximum of 100 PWM, forwards or backwards. </p>
+                                    <p class="mb-4">Code implemented on Robot (5 ft):</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/axkvEOrOoVs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Code implemented on Robot (8 ft):</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/U6NMvhg74yA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/slower_pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/slower_tof.png" alt="..." />
+                                    <p class="mb-4">Three Repeated Trials:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/nMGF_g7XIx4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://drive.google.com/file/d/1i_-oLLx3oVL71te-zYqsM2RwDpv13Bwp/preview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://drive.google.com/file/d/1sLIAw5azNRBHMhsegOjmnsKR9SSyJaIG/preview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    
+                                    <h3><br>Extrapolation</h3>
+
+                                    <p class="mb-4">For the version of the controller where the PID loop is running at the same rate as the ToF sensor's data readings, I saw a rate of about 10.7 Hz. </p>
+                                    <p class="mb-4">PID Loop waiting for ToF Data in Arduino:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_slow.png" alt="..." />
+                                    <p class="mb-4">Data Rate Calculation in Python:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_slow.png" alt="..." />
+                                    <p class="mb-4">For the version of the controller where the PID loop does not wait for the ToF sensor's data readings, I saw a much higher rate of about 126.2 Hz. This means that the PID loop can run much faster than the rate of which ToF gets data. </p>
+                                    <p class="mb-4">PID Loop not waiting for ToF Data in Arduino:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_faster.png" alt="..." />
+                                    <p class="mb-4">Data Rate Calculation in Python:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_fast.png" alt="..." />
+                                    <p class="mb-4">Code implemented on Robot:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/FZGaCSRKhog" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/faster_pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/faster_tof.png" alt="..." />
+                                    
+                                    <p class="mb-4">In addition to using the previous distance value when the ToF sensor has no new data, it is also possible to extrapolate values in those time frames. Every time the sensor has a new reading, I calculate the slope of (newToF - oldToF)/dt_ToF, where dt_ToF is the time between two consecutive ToF readings, not PID loops. Next I would multiply the slope by the duration of one PID loop and add it to the previous distance. This should give the new extrapolated distance. It can be seen that in the distance graph, the time between two ToF data points is no longer a constant line, but rather one with a specific slope. </p>
+                                    <p class="mb-4">Extrapolation Code in Arduino:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_code.png" alt="..." />
+                                    <p class="mb-4">Code implemented on Robot:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/0NqbxBEawo0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapolated_pwm.png" alt="..." />
+                                    <p class="mb-4">The large peaks that can be seen on the d term of the PWM graph result when the ToF sensor gets a new reading and has a large difference with the previous extrapolated data point. Including a derivative LPF could be useful in this scenario to smooth out the peaks. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_distance.png" alt="..." />
+                                    
+                                    <!-- 
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-arduino.png" alt="..." />
+                                     -->
+                                    <h3><br>Additional 5000+ Tasks</h3>
+
+                                    <h3><br>Integrator Wind Up Protection</h3>
+                                    <p class="mb-4">Integrator wind up protection is necessary in the case that something is preventing the robot from moving the way it wants to, especially when close to the setpoint. In my tests, I ran the robot with and without my integrator windup protection, on floor and cloth. I held the robot close to the setpoint and prevented it from moving forward. In the time that I was stalling the robot, the integrator term should have been rapidly increasing. Without the windup protection, it is expected that the robot shoots forward and has a hard time correcting back to the setpoint quickly. Integrator windup is more clearly a problem at stalling close to the setpoint because if the car is stalled too far from the goal, the proportional term may be the dominant factor in setting PWM. </p>
+                                    <p class="mb-4"> In my solution, I set an upper and lower bound to the accumulator variable. Doing this ensures that the integrator term cannot indefinitely increase PWM when it is stalled. I also checked that if the robot crossed the desired point, reset the accumulator to 0. Doing this helps the control react to steady state error faster. </p>
+                                    <p class="mb-4">Integrator Wind Up Protection Arduino Code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/wind_up_code.png" alt="..." />
+                                    <p class="mb-4">Floor - No Windup Protection: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/T2TRJyX2lZw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_no windup_pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_no windup_distance.png" alt="..." />
+                                    <p class="mb-4">Floor - With Windup Protection: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/vwmtnoxXSdU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_windup_pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_windup_distance.png" alt="..." />
+                                    <p class="mb-4">Cloth - No Windup Protection: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/wuN1IPf14DQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_no windup_pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_no windup_distance.png" alt="..." />
+                                    <p class="mb-4">Cloth - With Windup Protection: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/MRoPJhpmGVU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_windup_pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_windup_distance.png" alt="..." />
+                                    <p class="mb-4">It can be seen that in these examples, the tests with wind up protection are able to overshoot less and correct steady state error faster.  </p>
+                                    
+                                    
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">Ben Liao helped me maximize my PID loop rate. I also took inspiration from him while implementing the accumulator reset. </p>
+                                    
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
                                         Close Window
