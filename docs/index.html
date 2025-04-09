@@ -139,6 +139,42 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
+                            <img class="img-fluid" src="assets/img/portfolio/lab7/kalman.jpg" alt="..." />
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 9-->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal9">
+                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
+                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
+                            </div>
+                            <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 10-->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal10">
+                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
+                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
+                            </div>
+                            <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 11-->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal11">
+                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
+                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
+                            </div>
+                            <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 12-->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal12">
+                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
+                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
+                            </div>
                             <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
                         </div>
                     </div>
@@ -1042,7 +1078,88 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 5: Linear PID Control and Linear Interpolation</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 7: Kalman Filters</h2>
+                                    <!-- Icon Divider-->
+                                    <div class="divider-custom">
+                                        <div class="divider-custom-line"></div>
+                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                                        <div class="divider-custom-line"></div>
+                                    </div>
+                                    
+                                    <!-- TASKS -->
+                                    <p class="mb-4">The Kalman filter is important as it provides an efficient and accurate way to estimate the state of a system from noisy or incomplete measurements. It is especially useful in real-time applications where the system evolves over time and there are uncertainties surrounding the sensors and the system.</p>
+                                    <p class="mb-4">The Kalman Filter requires a dynamic model of the robot, which can be represented by the following equations:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/system-eqs.png" alt="..." />
+                                    <p class="mb-4">Using these system equations, we can create a state space model with matrices A and B. In order to derive these matrices, it is necessary to find the drag  coefficient d, and the mass m, of the system. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/ss-eq.png" alt="..." />
+                                    
+                                    <h3><br>Estimating Drag and Momentum</h3>
+                                    <p class="mb-4">The first step in building a state space model for my system is to estimate the drag and momemtum values. d and m can be found using the following equations: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/d,m eqs.png" alt="..." />
+                                    <p class="mb-4">To get d and m, we will first need to find steady state velocity and 90% rise time. To get steady state data, I drove the robot open loop towards a wall at PWM = 100, which is the maximum PWM that I allowed in my PID controller. I made sure to have a foam cushion at the wall to protect the robot from collisions. A time step of 2s was enough for me to reach steady state.  </p>
+                                    
+                                    <p class="mb-4">Below are graphs of the TOF sensor output, the motor input, and the computed velocity. The velocity graph was obtained by taking the derivative of the distance data.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/ol-distance.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/ol-pwm.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/ol-speed.png" alt="..." />
+                                    <p class="mb-4">I used an exponential fit of the speed graph to find the estimate of the steady state velocity. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/ol-speed,pwm.png" alt="..." />
+                                    <p class="mb-4">The following image shows the steady state speed, the 90% rise time, and the speed at 90% risetime calculated in Python. The steady state speed is 2.69 m/s, the 90% rise time is 1.6 s, and the speed at 90% rise time is 2.42 m/s.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/90%.png" alt="..." />
+
+                                    <h3><br>Initializing Kalman Filter in Python</h3>
+
+                                    <p class="mb-4">The Kalman Filter consists of two main parts: the prediction step and the update step. In the prediction step, the filter uses a mathematical model of the system to predict the next state based on the previous state estimate and any control inputs. It also predicts the uncertainty (covariance) associated with this estimate. In the update step, the filter incorporates a new measurement to correct the prediction. It calculates a weighted average between the predicted state and the measured value, where the weights are determined by the relative uncertainties of the prediction and the measurement. This results in an updated state estimate with reduced uncertainty. By repeating these steps over time, the Kalman filter continuously refines its estimates, providing accurate data points even when there are no sensor measurements available.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/kalman-eqs.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/variable key.png" alt="..." />
+                                    
+                                    <p class="mb-4">Kalman Filter Python Code:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/kalman-python.png" alt="..." />
+                                    <p class="mb-4">The sampling time that I recorded was 80 ms. This is used in discretizing the A and B matrices.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/sampling.png" alt="..." />
+                                    
+                                    <h3><br>Imeplementing and Testing Kalman Filter in Python</h3>
+                                    
+                                    <p class="mb-4">To test my Kalman filter in python, I used a set of data from lab 5 of a straight run towards the wall. I looped through the TOF data while calling the Kalman filter. I adjusted my covariance matrices by setting low values if I wanted to have higher trust in the corresponding element. A lower covariance signifies less noise. For instance, when I set sigma_3 to a low value (high trust and low noise in sensor), it can be seen in the graph below that the Kalman filter strongly overlapped with the sensor data. When I adjusted the covariances so that there was more trust in the system dynamic equations, or even noise amongst the states and the sensor inputs, it can be seen that the Kalman filter behavior starts to deviate from the original sensor dataset.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/kalman-tof.png" alt="..." />
+                                    <p class="mb-4">The parameters that affect the Kalman filter's performance are the covariance matrix and the A, B, and C matrices. For a system with a good dynamic model but noisy sensor measurements, it would be useful for the Kalman filter to put more trust in the model. For this system, it is acceptable to put higher trust in the sensor because it is not too noisy. </p>
+                                    
+                                    <h3><br>Implementing Kalman Filter on the Robot</h3>
+                                    
+                                    <p class="mb-4">Matrix and Variable Initializations:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/arduino-vars.png" alt="..." />
+                                    <p class="mb-4">Kalman Filter function:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/arduino-kf.png" alt="..." />
+                                    <p class="mb-4">Executing Kalman Filter with Linear PID:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/run_linear.png" alt="..." />
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/oOVwUX5C8II" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">I tried executing Kalman filter with different coefficient matrices. It can be seen that with high trust in the sensor, the KF output was aligned well with the TOF data points. However, when instructed to not trust the sensor and instead rely only on the system equations, the KF deviated highly from the TOF data.</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/kalman_bot_1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/kalman_bot_2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab7/kalman_bot_3.png" alt="..." />
+                    
+                                    <button class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="fas fa-xmark fa-fw"></i>
+                                        Close Window
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio Modal 9-->
+        <div class="portfolio-modal modal fade" id="portfolioModal9" tabindex="-1" aria-labelledby="portfolioModal9" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    <div class="modal-body text-center pb-5">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <!-- Portfolio Modal - Title-->
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 8: Stunts!</h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -1055,96 +1172,447 @@
                                     <!-- Portfolio Modal - Text-->
                                     <h3><br>Prelab</h3>
                                     <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
-                                    <p class="mb-4">I was able to send and receive data over Bluetooth by mainly following the code used in Lab 1. On the Arduino side, I added another case command called PID. This function took in 3 float values: Kp, Ki, and Kd. It would send these three floats back to the Artemis and populate the corresponding variables. I did this so that I could tune my control without having to reupload the Arduino code to the Artemis every time. I called ble.send_command(CMD.PID, "Kp|Ki|Kd") from my computer to run the PID. On the Python side, I modified the notification handler so that it would extrapolate all the data sent over into arrays so that I can create graphs with the data.  </p>
-                                    <p class="mb-4">Sending PID Command in Python: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/ble_python.png" alt="..." />
-                                    <p class="mb-4">Receiving PID Gains in Arduino: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/float_ble_arduino.png" alt="..." />
-                                    <p class="mb-4">Sending Controller Data in Arduino: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/ble_arduino.png" alt="..." />
-                                    
-                                    <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/2pCFzME6Qnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
-                                    
+                                    <p class="mb-4">The setup of Bluetooth was similar to the process seen in Lab 1 and Lab 5. Please reference those sections for detail on Bluetooth implementation. </p>
+                                    <p class="mb-4">The main difference in the usage of Bluetooth between Lab 5 and 6 is how the control of running the controller is implemented. In lab 5, a timer limited how long the controller could run for. In contrast, Lab 6 uses a trigger to activate and stop the PID controller. The case command TOGGLE_PID takes in an enabler variable ("1" to start and "0" to stop), a desired angle setpoint, and the PID gains. The ANGULAR_PID case command is reponsible for sending relevant data arrays over to the computer via Bluetooth.   </p>
+                                    <p class="mb-4">ANGULAR_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/angular_pid.png" alt="..." />
+                                    <p class="mb-4">Notification Handler: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/notif_handler.png" alt="..." />
+                                    <p class="mb-4">Data Transmitted via BLE:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_data.png" alt="..." />
+
                                     <!-- TASKS -->
                                     <h3><br>TASKS</h3>
                                     
-                                    <h3><br>PID Tuning</h3>
-                                    <p class="mb-4">I tuned my PID controller by tuning Kp first, then Kd, and then lastly Ki. I tuned my controller in this order because it is typical to start with tuning the proportional gain. I chose to tune Kp in the range of 0.01 - 0.1, given the speed and distance the robot is travelling at.  After the robot seemed to eventually reach a steady state close enough to the setpoint, I tuned Kd so that the robot would slow down more as it approached the goal. Finally, I set a small Ki value because my robot did not have big issues with steady state error at this point. My final coefficient values for the simple setup were: Kp = 0.25, Ki = 5e-4, Kd = 0.09. </p>
+                                    <h3><br>Orientation Control</h3>
+                                    <p class="mb-4">I initially started with only a P controller. I adjusted my kp to be in the order of single digit values. My controller with just the P term was working surprisingly well. It was able to quickly turn in the direction of the set angle as well as return to the set angle after disturbances with little oscillations and no steady state error. This was when I tested my PID controller on the smooth table. However, when I tried testing my controller on the carpet, it was apparent that the P term itself was not enough to properly control the robot due to steady state error. I added I and D terms to correct for steady state error and minimize oscillations. My final PID gains were: Kp = 3, Ki = 0.8, Kd = 0.2. I tuned these gain values on the carpet, and then tested the robot again on the smooth floor.   </p>
+                                    <p class="mb-4">Small Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/EkiA88FztdE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Big Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uXepiE996Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that the car accurately returns to the initial orientation after being distrubed. </p>
+                                    <p class="mb-4">In my code, I waited for the IMU to have ready data before continuing with the PID loop. The sampling time for the data collection was around 132 messages per second. I was able to receive 546 data points over 4.123 seconds. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/sampling_rate.png" alt="..." />
                                     
-                                    <p class="mb-4">Arduino Code for PID Control and Motor Input Calculation: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_code1.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_code2.png" alt="..." />
-                                    <p class="mb-4">The suggested PWM calculated by PID utilized this formula, where dt was the time between two consecutive ToF readings. :  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_formula.png" alt="..." />
-                                    <p class="mb-4">I included deadband compensation in my PWM value by adding 27 to the PWM calculated by adding the PID terms. This PWM limit value was determined in Lab 4. In my controller, I also set a limit to the PWM value so that the robot can travel at a maximum of 100 PWM, forwards or backwards. </p>
-                                    <p class="mb-4">Code implemented on Robot (5 ft):</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/axkvEOrOoVs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <p class="mb-4">Code implemented on Robot (8 ft):</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/U6NMvhg74yA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/slower_pwm.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/slower_tof.png" alt="..." />
-                                    <p class="mb-4">Three Repeated Trials:</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/nMGF_g7XIx4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <iframe width="560" height="315" src="https://drive.google.com/file/d/1i_-oLLx3oVL71te-zYqsM2RwDpv13Bwp/preview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <iframe width="560" height="315" src="https://drive.google.com/file/d/1sLIAw5azNRBHMhsegOjmnsKR9SSyJaIG/preview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    
-                                    <h3><br>Extrapolation</h3>
+                                    <h3><br>PID Input Signal</h3>
+                                    <p class="mb-4">Digital integration may accumulate error and cause gyroscope drift. This means that errors in each measurement will add up over time, and measurements taken will become more inaccurate over time. This problem can be minimize by utilizing data from other sensors such as the accelerometer or magnetometer (sensor fusion). For instance, for roll and pitch values, it is possible to combat gyroscope drift by implementing a complementary filter with low-passed accelerometer data. </p>
 
-                                    <p class="mb-4">For the version of the controller where the PID loop is running at the same rate as the ToF sensor's data readings, I saw a rate of about 10.7 Hz. </p>
-                                    <p class="mb-4">PID Loop waiting for ToF Data in Arduino:</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_slow.png" alt="..." />
-                                    <p class="mb-4">Data Rate Calculation in Python:</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_slow.png" alt="..." />
-                                    <p class="mb-4">For the version of the controller where the PID loop does not wait for the ToF sensor's data readings, I saw a much higher rate of about 126.2 Hz. This means that the PID loop can run much faster than the rate of which ToF gets data. </p>
-                                    <p class="mb-4">PID Loop not waiting for ToF Data in Arduino:</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/pid_faster.png" alt="..." />
-                                    <p class="mb-4">Data Rate Calculation in Python:</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_fast.png" alt="..." />
-                                    <p class="mb-4">Code implemented on Robot:</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/FZGaCSRKhog" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/faster_pwm.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/faster_tof.png" alt="..." />
+                                    <p class="mb-4">The gyroscope in my IMU is pretty good in regards to drift. I did not have to adjust for accumulating error resulting in drift. The below graph shows the drift of my gyroscope over 4 seconds. It can be seen that over 4 seconds, the yaw drifts by about 0.25. This indicates a drift of about 0.0625 per second, which is insignificant.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/gyro_drift.png" alt="..." />
+
+                                    <p class="mb-4">One limitation of the sensor to be aware of is the value of the maximum angular velocity that the IMU can process in a singular data point. According to the datasheet, the full-scale range of the gyroscope defaults to +/- 250 dps. The sensor also has the ability to be adjusted for +/- 500 dps, +/- 1000 dps, and +/- 2000 dps. The default of +/- 250 dps is not sufficient for our applications because at high PWMs, our car is able to exceed 250 dps. To combat this problem, I increased the maximum angular velocity value to +/- 1000 dps.</p>
+                                    <p class="mb-4">IMU Datasheet: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/dps.png" alt="..." />
+                                    <p class="mb-4">Code addition for full-scale range adjustment: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/myfss.png" alt="..." />
                                     
-                                    <p class="mb-4">In addition to using the previous distance value when the ToF sensor has no new data, it is also possible to extrapolate values in those time frames. Every time the sensor has a new reading, I calculate the slope of (newToF - oldToF)/dt_ToF, where dt_ToF is the time between two consecutive ToF readings, not PID loops. Next I would multiply the slope by the duration of one PID loop and add it to the previous distance. This should give the new extrapolated distance. It can be seen that in the distance graph, the time between two ToF data points is no longer a constant line, but rather one with a specific slope. </p>
-                                    <p class="mb-4">Extrapolation Code in Arduino:</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_code.png" alt="..." />
-                                    <p class="mb-4">Code implemented on Robot:</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/0NqbxBEawo0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapolated_pwm.png" alt="..." />
-                                    <p class="mb-4">The large peaks that can be seen on the d term of the PWM graph result when the ToF sensor gets a new reading and has a large difference with the previous extrapolated data point. Including a derivative LPF could be useful in this scenario to smooth out the peaks. </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/extrapo_distance.png" alt="..." />
+                                    <h3><br>Derivative Term</h3>
+
+                                    <p class="mb-4">In my implementation to acquire yaw data, I simply integrated the raw gyroscope data. In this case, taking the derivative of a signal that is the integral of another signal is essentially equivalent to using the original signal itself. It makes sense mathematically, but it is also possible to use the original gyroscope signal itself to replace taking the derivative of the yaw. </p>
+                                    <p class="mb-4">Derivative kick did show up in my implementation when I changed the setpoint while the controller was active. It can be seen in the pwm graph of the tests that the d term spiked at each change of the setpoint. However, this did not cause a problem in the actual behavior of the robot. The graph of angle and setpoint for each of the tests above show that there were no strange movements of the robot when the setpoint was changed. </p>
+                                    <p class="mb-4">Because the derivative kick is not really an issue for my robot, I did not need to implement a low pass filter before my derivative term. </p>
                                     
-                                    <!-- 
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab2/acc-arduino.png" alt="..." />
-                                     -->
+                                    <h3><br>Programming Implementation</h3>
+
+                                    <p class="mb-4">In Lab 5, I had a timer to dictate when my controller was running. In this lab, I implemented a TOGGLE_PID case command to start and stop the controller. I also moved the calculation of the PID from inside a case command to a separate function run_angular_pid() that runs in the main loop. This way, when commands are received from the computer and executed, the loop to run the controller continues. </p>
+                                    <p class="mb-4">TOGGLE_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/toggle_pid.png" alt="..." />
+                                    <p class="mb-4">run_angular_pid: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid3.png" alt="..." />
+                                    <p class="mb-4">Main Loop: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/main_loop.png" alt="..." />
+                                    
+                                    
+                                    <p class="mb-4">TOGGLE_PID takes in an enabler flag, an angle setpoint, and the three PID gains. This was helpful in tuning PID gains without having to reupload code to the Artemis. When the controller is enabled, is it possible to send the Artemis different setpoint values while the controller is still running. Below is a video of the car turning 360 degrees, as the setpoint changes to the following angles: 0, 90, 180, 360. </p>
+                                    <p class="mb-4">Python Command: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_circle.png" alt="..." />
+                                    <p class="mb-4">360 Test - Floor: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/v7Gf6EZQyGU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_pwm.png" alt="..." />
+                                    <p class="mb-4">In the future, when implementing stunts or navigation, it will be important that the setpoint can be updated in real time. Paths that the robot travels through will likely not be in a singular direction, especially in regards to search algorithms or avoiding obstacles. In those situations, it is crucial that the robot be able to turn in different directions while the controller is running. </p>
+                                    <p class="mb-4">Controlling the orientation while driving forward or backward will be important for keeping the car driving in a straight line for a certain distance. A good implementation of this would require good PID control of both distance and orientation from the robot. There would be two setpoints: the distance of the car to the nearest obstacle, and the orientation of the car. To make implementation of this smoother later, I could translate the code I had from lab 5 for linear control activation to be in similar format to the one I have in lab 6. That is, I would have a case command for linear control that takes in an enabler flag, a setpoint value, and PID gains. There could be two separate functions for linear and angular control so that it is easier to call each operation later. </p>
+                                    
                                     <h3><br>Additional 5000+ Tasks</h3>
 
                                     <h3><br>Integrator Wind Up Protection</h3>
-                                    <p class="mb-4">Integrator wind up protection is necessary in the case that something is preventing the robot from moving the way it wants to, especially when close to the setpoint. In my tests, I ran the robot with and without my integrator windup protection, on floor and cloth. I held the robot close to the setpoint and prevented it from moving forward. In the time that I was stalling the robot, the integrator term should have been rapidly increasing. Without the windup protection, it is expected that the robot shoots forward and has a hard time correcting back to the setpoint quickly. Integrator windup is more clearly a problem at stalling close to the setpoint because if the car is stalled too far from the goal, the proportional term may be the dominant factor in setting PWM. </p>
-                                    <p class="mb-4"> In my solution, I set an upper and lower bound to the accumulator variable. Doing this ensures that the integrator term cannot indefinitely increase PWM when it is stalled. I also checked that if the robot crossed the desired point, reset the accumulator to 0. Doing this helps the control react to steady state error faster. </p>
-                                    <p class="mb-4">Integrator Wind Up Protection Arduino Code: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/wind_up_code.png" alt="..." />
-                                    <p class="mb-4">Floor - No Windup Protection: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/T2TRJyX2lZw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_no windup_pwm.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_no windup_distance.png" alt="..." />
-                                    <p class="mb-4">Floor - With Windup Protection: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/vwmtnoxXSdU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_windup_pwm.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/floor_windup_distance.png" alt="..." />
-                                    <p class="mb-4">Cloth - No Windup Protection: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/wuN1IPf14DQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_no windup_pwm.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_no windup_distance.png" alt="..." />
-                                    <p class="mb-4">Cloth - With Windup Protection: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/MRoPJhpmGVU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_windup_pwm.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab5/towel_windup_distance.png" alt="..." />
-                                    <p class="mb-4">It can be seen that in these examples, the tests with wind up protection are able to overshoot less and correct steady state error faster.  </p>
-                                    
+                                    <p class="mb-4">Integrator windup protection was implemented similar to the one in Lab 5. Please refer to Lab 5 section for more details. Integrator windup protection is helpful to ensure that the controller functions as desired on different surface textures such as floor vs carpet.  </p>
+                                    <p class="mb-4">Integral windup Arduino code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/integral-windup.png" alt="..." />
+                                    <p class="mb-4">Below is a video of the car running the same pushing and 360 rotation tests but on the carpet.</p>
+                                    <p class="mb-4">Pushing Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Fc_Kq6QilkE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-pwm.png" alt="..." />
+                                    <p class="mb-4">360 Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/se9w-24E-fA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that in these examples, the controller reacts well to tests performed on the carpet. There are still no extraneous spikes or oscillations in the angle. Both angle and pwm graphs for carpet testing look similar to the graphs for testing done on the floor.   </p>
                                     
                                     <h3><br>References</h3>
-                                    <p class="mb-4">Ben Liao helped me maximize my PID loop rate. I also took inspiration from him while implementing the accumulator reset. </p>
+                                    <p class="mb-4">Ben Liao helped me figure out how to set the full-scale range to a higher dps value. </p>
+                                    
+                                    <button class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="fas fa-xmark fa-fw"></i>
+                                        Close Window
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio Modal 10-->
+        <div class="portfolio-modal modal fade" id="portfolioModal10" tabindex="-1" aria-labelledby="portfolioModal10" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    <div class="modal-body text-center pb-5">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <!-- Portfolio Modal - Title-->
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 6: Orientation Control</h2>
+                                    <!-- Icon Divider-->
+                                    <div class="divider-custom">
+                                        <div class="divider-custom-line"></div>
+                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                                        <div class="divider-custom-line"></div>
+                                    </div>
+                                    <!-- Portfolio Modal - Image-->
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." /> -->
+                                    <!-- Portfolio Modal - Text-->
+                                    <!-- Portfolio Modal - Text-->
+                                    <h3><br>Prelab</h3>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
+                                    <p class="mb-4">The setup of Bluetooth was similar to the process seen in Lab 1 and Lab 5. Please reference those sections for detail on Bluetooth implementation. </p>
+                                    <p class="mb-4">The main difference in the usage of Bluetooth between Lab 5 and 6 is how the control of running the controller is implemented. In lab 5, a timer limited how long the controller could run for. In contrast, Lab 6 uses a trigger to activate and stop the PID controller. The case command TOGGLE_PID takes in an enabler variable ("1" to start and "0" to stop), a desired angle setpoint, and the PID gains. The ANGULAR_PID case command is reponsible for sending relevant data arrays over to the computer via Bluetooth.   </p>
+                                    <p class="mb-4">ANGULAR_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/angular_pid.png" alt="..." />
+                                    <p class="mb-4">Notification Handler: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/notif_handler.png" alt="..." />
+                                    <p class="mb-4">Data Transmitted via BLE:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_data.png" alt="..." />
+
+                                    <!-- TASKS -->
+                                    <h3><br>TASKS</h3>
+                                    
+                                    <h3><br>Orientation Control</h3>
+                                    <p class="mb-4">I initially started with only a P controller. I adjusted my kp to be in the order of single digit values. My controller with just the P term was working surprisingly well. It was able to quickly turn in the direction of the set angle as well as return to the set angle after disturbances with little oscillations and no steady state error. This was when I tested my PID controller on the smooth table. However, when I tried testing my controller on the carpet, it was apparent that the P term itself was not enough to properly control the robot due to steady state error. I added I and D terms to correct for steady state error and minimize oscillations. My final PID gains were: Kp = 3, Ki = 0.8, Kd = 0.2. I tuned these gain values on the carpet, and then tested the robot again on the smooth floor.   </p>
+                                    <p class="mb-4">Small Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/EkiA88FztdE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Big Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uXepiE996Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that the car accurately returns to the initial orientation after being distrubed. </p>
+                                    <p class="mb-4">In my code, I waited for the IMU to have ready data before continuing with the PID loop. The sampling time for the data collection was around 132 messages per second. I was able to receive 546 data points over 4.123 seconds. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/sampling_rate.png" alt="..." />
+                                    
+                                    <h3><br>PID Input Signal</h3>
+                                    <p class="mb-4">Digital integration may accumulate error and cause gyroscope drift. This means that errors in each measurement will add up over time, and measurements taken will become more inaccurate over time. This problem can be minimize by utilizing data from other sensors such as the accelerometer or magnetometer (sensor fusion). For instance, for roll and pitch values, it is possible to combat gyroscope drift by implementing a complementary filter with low-passed accelerometer data. </p>
+
+                                    <p class="mb-4">The gyroscope in my IMU is pretty good in regards to drift. I did not have to adjust for accumulating error resulting in drift. The below graph shows the drift of my gyroscope over 4 seconds. It can be seen that over 4 seconds, the yaw drifts by about 0.25. This indicates a drift of about 0.0625 per second, which is insignificant.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/gyro_drift.png" alt="..." />
+
+                                    <p class="mb-4">One limitation of the sensor to be aware of is the value of the maximum angular velocity that the IMU can process in a singular data point. According to the datasheet, the full-scale range of the gyroscope defaults to +/- 250 dps. The sensor also has the ability to be adjusted for +/- 500 dps, +/- 1000 dps, and +/- 2000 dps. The default of +/- 250 dps is not sufficient for our applications because at high PWMs, our car is able to exceed 250 dps. To combat this problem, I increased the maximum angular velocity value to +/- 1000 dps.</p>
+                                    <p class="mb-4">IMU Datasheet: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/dps.png" alt="..." />
+                                    <p class="mb-4">Code addition for full-scale range adjustment: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/myfss.png" alt="..." />
+                                    
+                                    <h3><br>Derivative Term</h3>
+
+                                    <p class="mb-4">In my implementation to acquire yaw data, I simply integrated the raw gyroscope data. In this case, taking the derivative of a signal that is the integral of another signal is essentially equivalent to using the original signal itself. It makes sense mathematically, but it is also possible to use the original gyroscope signal itself to replace taking the derivative of the yaw. </p>
+                                    <p class="mb-4">Derivative kick did show up in my implementation when I changed the setpoint while the controller was active. It can be seen in the pwm graph of the tests that the d term spiked at each change of the setpoint. However, this did not cause a problem in the actual behavior of the robot. The graph of angle and setpoint for each of the tests above show that there were no strange movements of the robot when the setpoint was changed. </p>
+                                    <p class="mb-4">Because the derivative kick is not really an issue for my robot, I did not need to implement a low pass filter before my derivative term. </p>
+                                    
+                                    <h3><br>Programming Implementation</h3>
+
+                                    <p class="mb-4">In Lab 5, I had a timer to dictate when my controller was running. In this lab, I implemented a TOGGLE_PID case command to start and stop the controller. I also moved the calculation of the PID from inside a case command to a separate function run_angular_pid() that runs in the main loop. This way, when commands are received from the computer and executed, the loop to run the controller continues. </p>
+                                    <p class="mb-4">TOGGLE_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/toggle_pid.png" alt="..." />
+                                    <p class="mb-4">run_angular_pid: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid3.png" alt="..." />
+                                    <p class="mb-4">Main Loop: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/main_loop.png" alt="..." />
+                                    
+                                    
+                                    <p class="mb-4">TOGGLE_PID takes in an enabler flag, an angle setpoint, and the three PID gains. This was helpful in tuning PID gains without having to reupload code to the Artemis. When the controller is enabled, is it possible to send the Artemis different setpoint values while the controller is still running. Below is a video of the car turning 360 degrees, as the setpoint changes to the following angles: 0, 90, 180, 360. </p>
+                                    <p class="mb-4">Python Command: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_circle.png" alt="..." />
+                                    <p class="mb-4">360 Test - Floor: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/v7Gf6EZQyGU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_pwm.png" alt="..." />
+                                    <p class="mb-4">In the future, when implementing stunts or navigation, it will be important that the setpoint can be updated in real time. Paths that the robot travels through will likely not be in a singular direction, especially in regards to search algorithms or avoiding obstacles. In those situations, it is crucial that the robot be able to turn in different directions while the controller is running. </p>
+                                    <p class="mb-4">Controlling the orientation while driving forward or backward will be important for keeping the car driving in a straight line for a certain distance. A good implementation of this would require good PID control of both distance and orientation from the robot. There would be two setpoints: the distance of the car to the nearest obstacle, and the orientation of the car. To make implementation of this smoother later, I could translate the code I had from lab 5 for linear control activation to be in similar format to the one I have in lab 6. That is, I would have a case command for linear control that takes in an enabler flag, a setpoint value, and PID gains. There could be two separate functions for linear and angular control so that it is easier to call each operation later. </p>
+                                    
+                                    <h3><br>Additional 5000+ Tasks</h3>
+
+                                    <h3><br>Integrator Wind Up Protection</h3>
+                                    <p class="mb-4">Integrator windup protection was implemented similar to the one in Lab 5. Please refer to Lab 5 section for more details. Integrator windup protection is helpful to ensure that the controller functions as desired on different surface textures such as floor vs carpet.  </p>
+                                    <p class="mb-4">Integral windup Arduino code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/integral-windup.png" alt="..." />
+                                    <p class="mb-4">Below is a video of the car running the same pushing and 360 rotation tests but on the carpet.</p>
+                                    <p class="mb-4">Pushing Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Fc_Kq6QilkE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-pwm.png" alt="..." />
+                                    <p class="mb-4">360 Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/se9w-24E-fA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that in these examples, the controller reacts well to tests performed on the carpet. There are still no extraneous spikes or oscillations in the angle. Both angle and pwm graphs for carpet testing look similar to the graphs for testing done on the floor.   </p>
+                                    
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">Ben Liao helped me figure out how to set the full-scale range to a higher dps value. </p>
+                                    
+                                    <button class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="fas fa-xmark fa-fw"></i>
+                                        Close Window
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio Modal 11-->
+        <div class="portfolio-modal modal fade" id="portfolioModal11" tabindex="-1" aria-labelledby="portfolioModal11" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    <div class="modal-body text-center pb-5">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <!-- Portfolio Modal - Title-->
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 6: Orientation Control</h2>
+                                    <!-- Icon Divider-->
+                                    <div class="divider-custom">
+                                        <div class="divider-custom-line"></div>
+                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                                        <div class="divider-custom-line"></div>
+                                    </div>
+                                    <!-- Portfolio Modal - Image-->
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." /> -->
+                                    <!-- Portfolio Modal - Text-->
+                                    <!-- Portfolio Modal - Text-->
+                                    <h3><br>Prelab</h3>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
+                                    <p class="mb-4">The setup of Bluetooth was similar to the process seen in Lab 1 and Lab 5. Please reference those sections for detail on Bluetooth implementation. </p>
+                                    <p class="mb-4">The main difference in the usage of Bluetooth between Lab 5 and 6 is how the control of running the controller is implemented. In lab 5, a timer limited how long the controller could run for. In contrast, Lab 6 uses a trigger to activate and stop the PID controller. The case command TOGGLE_PID takes in an enabler variable ("1" to start and "0" to stop), a desired angle setpoint, and the PID gains. The ANGULAR_PID case command is reponsible for sending relevant data arrays over to the computer via Bluetooth.   </p>
+                                    <p class="mb-4">ANGULAR_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/angular_pid.png" alt="..." />
+                                    <p class="mb-4">Notification Handler: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/notif_handler.png" alt="..." />
+                                    <p class="mb-4">Data Transmitted via BLE:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_data.png" alt="..." />
+
+                                    <!-- TASKS -->
+                                    <h3><br>TASKS</h3>
+                                    
+                                    <h3><br>Orientation Control</h3>
+                                    <p class="mb-4">I initially started with only a P controller. I adjusted my kp to be in the order of single digit values. My controller with just the P term was working surprisingly well. It was able to quickly turn in the direction of the set angle as well as return to the set angle after disturbances with little oscillations and no steady state error. This was when I tested my PID controller on the smooth table. However, when I tried testing my controller on the carpet, it was apparent that the P term itself was not enough to properly control the robot due to steady state error. I added I and D terms to correct for steady state error and minimize oscillations. My final PID gains were: Kp = 3, Ki = 0.8, Kd = 0.2. I tuned these gain values on the carpet, and then tested the robot again on the smooth floor.   </p>
+                                    <p class="mb-4">Small Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/EkiA88FztdE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Big Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uXepiE996Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that the car accurately returns to the initial orientation after being distrubed. </p>
+                                    <p class="mb-4">In my code, I waited for the IMU to have ready data before continuing with the PID loop. The sampling time for the data collection was around 132 messages per second. I was able to receive 546 data points over 4.123 seconds. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/sampling_rate.png" alt="..." />
+                                    
+                                    <h3><br>PID Input Signal</h3>
+                                    <p class="mb-4">Digital integration may accumulate error and cause gyroscope drift. This means that errors in each measurement will add up over time, and measurements taken will become more inaccurate over time. This problem can be minimize by utilizing data from other sensors such as the accelerometer or magnetometer (sensor fusion). For instance, for roll and pitch values, it is possible to combat gyroscope drift by implementing a complementary filter with low-passed accelerometer data. </p>
+
+                                    <p class="mb-4">The gyroscope in my IMU is pretty good in regards to drift. I did not have to adjust for accumulating error resulting in drift. The below graph shows the drift of my gyroscope over 4 seconds. It can be seen that over 4 seconds, the yaw drifts by about 0.25. This indicates a drift of about 0.0625 per second, which is insignificant.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/gyro_drift.png" alt="..." />
+
+                                    <p class="mb-4">One limitation of the sensor to be aware of is the value of the maximum angular velocity that the IMU can process in a singular data point. According to the datasheet, the full-scale range of the gyroscope defaults to +/- 250 dps. The sensor also has the ability to be adjusted for +/- 500 dps, +/- 1000 dps, and +/- 2000 dps. The default of +/- 250 dps is not sufficient for our applications because at high PWMs, our car is able to exceed 250 dps. To combat this problem, I increased the maximum angular velocity value to +/- 1000 dps.</p>
+                                    <p class="mb-4">IMU Datasheet: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/dps.png" alt="..." />
+                                    <p class="mb-4">Code addition for full-scale range adjustment: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/myfss.png" alt="..." />
+                                    
+                                    <h3><br>Derivative Term</h3>
+
+                                    <p class="mb-4">In my implementation to acquire yaw data, I simply integrated the raw gyroscope data. In this case, taking the derivative of a signal that is the integral of another signal is essentially equivalent to using the original signal itself. It makes sense mathematically, but it is also possible to use the original gyroscope signal itself to replace taking the derivative of the yaw. </p>
+                                    <p class="mb-4">Derivative kick did show up in my implementation when I changed the setpoint while the controller was active. It can be seen in the pwm graph of the tests that the d term spiked at each change of the setpoint. However, this did not cause a problem in the actual behavior of the robot. The graph of angle and setpoint for each of the tests above show that there were no strange movements of the robot when the setpoint was changed. </p>
+                                    <p class="mb-4">Because the derivative kick is not really an issue for my robot, I did not need to implement a low pass filter before my derivative term. </p>
+                                    
+                                    <h3><br>Programming Implementation</h3>
+
+                                    <p class="mb-4">In Lab 5, I had a timer to dictate when my controller was running. In this lab, I implemented a TOGGLE_PID case command to start and stop the controller. I also moved the calculation of the PID from inside a case command to a separate function run_angular_pid() that runs in the main loop. This way, when commands are received from the computer and executed, the loop to run the controller continues. </p>
+                                    <p class="mb-4">TOGGLE_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/toggle_pid.png" alt="..." />
+                                    <p class="mb-4">run_angular_pid: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid3.png" alt="..." />
+                                    <p class="mb-4">Main Loop: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/main_loop.png" alt="..." />
+                                    
+                                    
+                                    <p class="mb-4">TOGGLE_PID takes in an enabler flag, an angle setpoint, and the three PID gains. This was helpful in tuning PID gains without having to reupload code to the Artemis. When the controller is enabled, is it possible to send the Artemis different setpoint values while the controller is still running. Below is a video of the car turning 360 degrees, as the setpoint changes to the following angles: 0, 90, 180, 360. </p>
+                                    <p class="mb-4">Python Command: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_circle.png" alt="..." />
+                                    <p class="mb-4">360 Test - Floor: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/v7Gf6EZQyGU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_pwm.png" alt="..." />
+                                    <p class="mb-4">In the future, when implementing stunts or navigation, it will be important that the setpoint can be updated in real time. Paths that the robot travels through will likely not be in a singular direction, especially in regards to search algorithms or avoiding obstacles. In those situations, it is crucial that the robot be able to turn in different directions while the controller is running. </p>
+                                    <p class="mb-4">Controlling the orientation while driving forward or backward will be important for keeping the car driving in a straight line for a certain distance. A good implementation of this would require good PID control of both distance and orientation from the robot. There would be two setpoints: the distance of the car to the nearest obstacle, and the orientation of the car. To make implementation of this smoother later, I could translate the code I had from lab 5 for linear control activation to be in similar format to the one I have in lab 6. That is, I would have a case command for linear control that takes in an enabler flag, a setpoint value, and PID gains. There could be two separate functions for linear and angular control so that it is easier to call each operation later. </p>
+                                    
+                                    <h3><br>Additional 5000+ Tasks</h3>
+
+                                    <h3><br>Integrator Wind Up Protection</h3>
+                                    <p class="mb-4">Integrator windup protection was implemented similar to the one in Lab 5. Please refer to Lab 5 section for more details. Integrator windup protection is helpful to ensure that the controller functions as desired on different surface textures such as floor vs carpet.  </p>
+                                    <p class="mb-4">Integral windup Arduino code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/integral-windup.png" alt="..." />
+                                    <p class="mb-4">Below is a video of the car running the same pushing and 360 rotation tests but on the carpet.</p>
+                                    <p class="mb-4">Pushing Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Fc_Kq6QilkE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-pwm.png" alt="..." />
+                                    <p class="mb-4">360 Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/se9w-24E-fA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that in these examples, the controller reacts well to tests performed on the carpet. There are still no extraneous spikes or oscillations in the angle. Both angle and pwm graphs for carpet testing look similar to the graphs for testing done on the floor.   </p>
+                                    
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">Ben Liao helped me figure out how to set the full-scale range to a higher dps value. </p>
+                                    
+                                    <button class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="fas fa-xmark fa-fw"></i>
+                                        Close Window
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio Modal 12-->
+        <div class="portfolio-modal modal fade" id="portfolioModal12" tabindex="-1" aria-labelledby="portfolioModal12" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    <div class="modal-body text-center pb-5">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <!-- Portfolio Modal - Title-->
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 6: Orientation Control</h2>
+                                    <!-- Icon Divider-->
+                                    <div class="divider-custom">
+                                        <div class="divider-custom-line"></div>
+                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                                        <div class="divider-custom-line"></div>
+                                    </div>
+                                    <!-- Portfolio Modal - Image-->
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." /> -->
+                                    <!-- Portfolio Modal - Text-->
+                                    <!-- Portfolio Modal - Text-->
+                                    <h3><br>Prelab</h3>
+                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
+                                    <p class="mb-4">The setup of Bluetooth was similar to the process seen in Lab 1 and Lab 5. Please reference those sections for detail on Bluetooth implementation. </p>
+                                    <p class="mb-4">The main difference in the usage of Bluetooth between Lab 5 and 6 is how the control of running the controller is implemented. In lab 5, a timer limited how long the controller could run for. In contrast, Lab 6 uses a trigger to activate and stop the PID controller. The case command TOGGLE_PID takes in an enabler variable ("1" to start and "0" to stop), a desired angle setpoint, and the PID gains. The ANGULAR_PID case command is reponsible for sending relevant data arrays over to the computer via Bluetooth.   </p>
+                                    <p class="mb-4">ANGULAR_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/angular_pid.png" alt="..." />
+                                    <p class="mb-4">Notification Handler: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/notif_handler.png" alt="..." />
+                                    <p class="mb-4">Data Transmitted via BLE:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_data.png" alt="..." />
+
+                                    <!-- TASKS -->
+                                    <h3><br>TASKS</h3>
+                                    
+                                    <h3><br>Orientation Control</h3>
+                                    <p class="mb-4">I initially started with only a P controller. I adjusted my kp to be in the order of single digit values. My controller with just the P term was working surprisingly well. It was able to quickly turn in the direction of the set angle as well as return to the set angle after disturbances with little oscillations and no steady state error. This was when I tested my PID controller on the smooth table. However, when I tried testing my controller on the carpet, it was apparent that the P term itself was not enough to properly control the robot due to steady state error. I added I and D terms to correct for steady state error and minimize oscillations. My final PID gains were: Kp = 3, Ki = 0.8, Kd = 0.2. I tuned these gain values on the carpet, and then tested the robot again on the smooth floor.   </p>
+                                    <p class="mb-4">Small Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/EkiA88FztdE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <p class="mb-4">Big Push:</p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uXepiE996Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that the car accurately returns to the initial orientation after being distrubed. </p>
+                                    <p class="mb-4">In my code, I waited for the IMU to have ready data before continuing with the PID loop. The sampling time for the data collection was around 132 messages per second. I was able to receive 546 data points over 4.123 seconds. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/sampling_rate.png" alt="..." />
+                                    
+                                    <h3><br>PID Input Signal</h3>
+                                    <p class="mb-4">Digital integration may accumulate error and cause gyroscope drift. This means that errors in each measurement will add up over time, and measurements taken will become more inaccurate over time. This problem can be minimize by utilizing data from other sensors such as the accelerometer or magnetometer (sensor fusion). For instance, for roll and pitch values, it is possible to combat gyroscope drift by implementing a complementary filter with low-passed accelerometer data. </p>
+
+                                    <p class="mb-4">The gyroscope in my IMU is pretty good in regards to drift. I did not have to adjust for accumulating error resulting in drift. The below graph shows the drift of my gyroscope over 4 seconds. It can be seen that over 4 seconds, the yaw drifts by about 0.25. This indicates a drift of about 0.0625 per second, which is insignificant.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/gyro_drift.png" alt="..." />
+
+                                    <p class="mb-4">One limitation of the sensor to be aware of is the value of the maximum angular velocity that the IMU can process in a singular data point. According to the datasheet, the full-scale range of the gyroscope defaults to +/- 250 dps. The sensor also has the ability to be adjusted for +/- 500 dps, +/- 1000 dps, and +/- 2000 dps. The default of +/- 250 dps is not sufficient for our applications because at high PWMs, our car is able to exceed 250 dps. To combat this problem, I increased the maximum angular velocity value to +/- 1000 dps.</p>
+                                    <p class="mb-4">IMU Datasheet: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/dps.png" alt="..." />
+                                    <p class="mb-4">Code addition for full-scale range adjustment: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/myfss.png" alt="..." />
+                                    
+                                    <h3><br>Derivative Term</h3>
+
+                                    <p class="mb-4">In my implementation to acquire yaw data, I simply integrated the raw gyroscope data. In this case, taking the derivative of a signal that is the integral of another signal is essentially equivalent to using the original signal itself. It makes sense mathematically, but it is also possible to use the original gyroscope signal itself to replace taking the derivative of the yaw. </p>
+                                    <p class="mb-4">Derivative kick did show up in my implementation when I changed the setpoint while the controller was active. It can be seen in the pwm graph of the tests that the d term spiked at each change of the setpoint. However, this did not cause a problem in the actual behavior of the robot. The graph of angle and setpoint for each of the tests above show that there were no strange movements of the robot when the setpoint was changed. </p>
+                                    <p class="mb-4">Because the derivative kick is not really an issue for my robot, I did not need to implement a low pass filter before my derivative term. </p>
+                                    
+                                    <h3><br>Programming Implementation</h3>
+
+                                    <p class="mb-4">In Lab 5, I had a timer to dictate when my controller was running. In this lab, I implemented a TOGGLE_PID case command to start and stop the controller. I also moved the calculation of the PID from inside a case command to a separate function run_angular_pid() that runs in the main loop. This way, when commands are received from the computer and executed, the loop to run the controller continues. </p>
+                                    <p class="mb-4">TOGGLE_PID: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/toggle_pid.png" alt="..." />
+                                    <p class="mb-4">run_angular_pid: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid3.png" alt="..." />
+                                    <p class="mb-4">Main Loop: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/main_loop.png" alt="..." />
+                                    
+                                    
+                                    <p class="mb-4">TOGGLE_PID takes in an enabler flag, an angle setpoint, and the three PID gains. This was helpful in tuning PID gains without having to reupload code to the Artemis. When the controller is enabled, is it possible to send the Artemis different setpoint values while the controller is still running. Below is a video of the car turning 360 degrees, as the setpoint changes to the following angles: 0, 90, 180, 360. </p>
+                                    <p class="mb-4">Python Command: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_circle.png" alt="..." />
+                                    <p class="mb-4">360 Test - Floor: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/v7Gf6EZQyGU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_pwm.png" alt="..." />
+                                    <p class="mb-4">In the future, when implementing stunts or navigation, it will be important that the setpoint can be updated in real time. Paths that the robot travels through will likely not be in a singular direction, especially in regards to search algorithms or avoiding obstacles. In those situations, it is crucial that the robot be able to turn in different directions while the controller is running. </p>
+                                    <p class="mb-4">Controlling the orientation while driving forward or backward will be important for keeping the car driving in a straight line for a certain distance. A good implementation of this would require good PID control of both distance and orientation from the robot. There would be two setpoints: the distance of the car to the nearest obstacle, and the orientation of the car. To make implementation of this smoother later, I could translate the code I had from lab 5 for linear control activation to be in similar format to the one I have in lab 6. That is, I would have a case command for linear control that takes in an enabler flag, a setpoint value, and PID gains. There could be two separate functions for linear and angular control so that it is easier to call each operation later. </p>
+                                    
+                                    <h3><br>Additional 5000+ Tasks</h3>
+
+                                    <h3><br>Integrator Wind Up Protection</h3>
+                                    <p class="mb-4">Integrator windup protection was implemented similar to the one in Lab 5. Please refer to Lab 5 section for more details. Integrator windup protection is helpful to ensure that the controller functions as desired on different surface textures such as floor vs carpet.  </p>
+                                    <p class="mb-4">Integral windup Arduino code: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/integral-windup.png" alt="..." />
+                                    <p class="mb-4">Below is a video of the car running the same pushing and 360 rotation tests but on the carpet.</p>
+                                    <p class="mb-4">Pushing Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Fc_Kq6QilkE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-pwm.png" alt="..." />
+                                    <p class="mb-4">360 Test - Carpet: </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/se9w-24E-fA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_angle.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_pwm.png" alt="..." />
+                                    <p class="mb-4">It can be seen that in these examples, the controller reacts well to tests performed on the carpet. There are still no extraneous spikes or oscillations in the angle. Both angle and pwm graphs for carpet testing look similar to the graphs for testing done on the floor.   </p>
+                                    
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">Ben Liao helped me figure out how to set the full-scale range to a higher dps value. </p>
                                     
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
