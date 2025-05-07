@@ -175,6 +175,15 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
+                            <img class="img-fluid" src="assets/img/portfolio/lab11/robot-localization-696x426.jpg" alt="..." />
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 13-->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal13">
+                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
+                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
+                            </div>
                             <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
                         </div>
                     </div>
@@ -1394,7 +1403,65 @@
                             <div class="row justify-content-center">
                                 <div class="col-lg-8">
                                     <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 6: Orientation Control</h2>
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 11: Localization (real)</h2>
+                                    <!-- Icon Divider-->
+                                    <div class="divider-custom">
+                                        <div class="divider-custom-line"></div>
+                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                                        <div class="divider-custom-line"></div>
+                                    </div>
+                                    
+                                    <h3><br>Localization (Simulation)</h3>
+                                    <p class="mb-4"> I ran the initial simulator of the Bayes filter from the provided code. It can be seen that this graph is similar to the one shown in lab 10.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/sim.png" alt="..." />
+                                    
+                                    <h3><br>Localization (Real)</h3>
+                                    <p class="mb-4">Below is the python code for the perform_observation_loop function:</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/python.png" alt="..." />
+                                    <p class="mb-4">It utilizes the TOGGLE_PID and ANGULAR_PID case commands from the Arduino. Detailed information can be found on these commands in previous lab writeups. The target goal is reset at every data point, and with 18 total data points, this means the target angle increments by 20 degrees each time. Finally, when all the data is collected, it is sent over to the computer and extracted. There are sleep functions between commands to ensure that enough time is given for the command to execute.  </p>
+
+                                    <p class="mb-4">With the python code, I performed localization at four points: (5, -3), (5, 3), (0, 3), and (-3, -2).</p>
+                                    <p class="mb-4">(5, 3) </p>
+
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/5,3.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/5,3py.png" alt="..." />
+                                    <p class="mb-4">(5, -3) </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/5,-3.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/5,-3py.png" alt="..." />
+                                    <p class="mb-4">(0, 3) </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/0,3.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/0,3py.png" alt="..." />
+                                    <p class="mb-4">(-3, -2) </p>
+                                    
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/-3,-2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab11/-3,-2py.png" alt="..." />
+                                    <p class="mb-4">Overall, it can be seen that the robot did a decent job at localizing its position. It was able to localize at (0, 3) and (-3, -2) quite well, with the predicted position being directly aligned with the actual position. These two points were localized better than the other two points. This could be because closer obstacles surrounding (5, 3) and (5, -3) are being measured less accurately due to ToF sensors being in long range mode. Additionally, there was some deviation in the rotation angles, where a full 360 turn didn't exactly end at the starting orientation. This could have also contributed to the deviation from actual position. </p>
+                                    
+                                    <h3><br>References</h3>
+                                    <p class="mb-4">Aravind Ramaswami and Ben Liao helped me with determining where to place delays in the code to ensure complete data transfer before running update step. </p>
+                                    
+                                    <button class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="fas fa-xmark fa-fw"></i>
+                                        Close Window
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio Modal 13-->
+        <div class="portfolio-modal modal fade" id="portfolioModal13" tabindex="-1" aria-labelledby="portfolioModal13" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    <div class="modal-body text-center pb-5">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <!-- Portfolio Modal - Title-->
+                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Lab 12: Planning and Execution </h2>
                                     <!-- Icon Divider-->
                                     <div class="divider-custom">
                                         <div class="divider-custom-line"></div>
@@ -1405,92 +1472,52 @@
                                     <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." /> -->
                                     <!-- Portfolio Modal - Text-->
                                     <!-- Portfolio Modal - Text-->
-                                    <h3><br>Prelab</h3>
-                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab3/full_setup.JPG" alt="..." /> -->
-                                    <p class="mb-4">The setup of Bluetooth was similar to the process seen in Lab 1 and Lab 5. Please reference those sections for detail on Bluetooth implementation. </p>
-                                    <p class="mb-4">The main difference in the usage of Bluetooth between Lab 5 and 6 is how the control of running the controller is implemented. In lab 5, a timer limited how long the controller could run for. In contrast, Lab 6 uses a trigger to activate and stop the PID controller. The case command TOGGLE_PID takes in an enabler variable ("1" to start and "0" to stop), a desired angle setpoint, and the PID gains. The ANGULAR_PID case command is reponsible for sending relevant data arrays over to the computer via Bluetooth.   </p>
-                                    <p class="mb-4">ANGULAR_PID: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/angular_pid.png" alt="..." />
-                                    <p class="mb-4">Notification Handler: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/notif_handler.png" alt="..." />
-                                    <p class="mb-4">Data Transmitted via BLE:</p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_data.png" alt="..." />
-
+                                    
                                     <!-- TASKS -->
                                     <h3><br>TASKS</h3>
+                                    <p class="mb-4">In this lab, I implemented Bayes filter in Python by implementing the functions compute_control(), odom_motion_model(), prediction_step(), sensor_model(), and update_step().  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/bayes filter.png" alt="..." />
                                     
-                                    <h3><br>Orientation Control</h3>
-                                    <p class="mb-4">I initially started with only a P controller. I adjusted my kp to be in the order of single digit values. My controller with just the P term was working surprisingly well. It was able to quickly turn in the direction of the set angle as well as return to the set angle after disturbances with little oscillations and no steady state error. This was when I tested my PID controller on the smooth table. However, when I tried testing my controller on the carpet, it was apparent that the P term itself was not enough to properly control the robot due to steady state error. I added I and D terms to correct for steady state error and minimize oscillations. My final PID gains were: Kp = 3, Ki = 0.8, Kd = 0.2. I tuned these gain values on the carpet, and then tested the robot again on the smooth floor.   </p>
-                                    <p class="mb-4">Small Push:</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/EkiA88FztdE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <p class="mb-4">Big Push:</p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uXepiE996Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-angle.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor-push-pwm.png" alt="..." />
-                                    <p class="mb-4">It can be seen that the car accurately returns to the initial orientation after being distrubed. </p>
-                                    <p class="mb-4">In my code, I waited for the IMU to have ready data before continuing with the PID loop. The sampling time for the data collection was around 132 messages per second. I was able to receive 546 data points over 4.123 seconds. </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/sampling_rate.png" alt="..." />
+                                    <h3><br>Compute Control</h3>
+                                    <p class="mb-4">The compute_control function takes in the current pose and previous pose and returns the control information based on the odometry motion model. Each pose is a tuple of (x, y, theta). The odometry model attemps to depict a movement by splitting it up into three separate movements: an inital rotation towards the goal, a translation to the destination, and a final rotation to correct orientation.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/odom_model.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/compute_control.png" alt="..." />
                                     
-                                    <h3><br>PID Input Signal</h3>
-                                    <p class="mb-4">Digital integration may accumulate error and cause gyroscope drift. This means that errors in each measurement will add up over time, and measurements taken will become more inaccurate over time. This problem can be minimize by utilizing data from other sensors such as the accelerometer or magnetometer (sensor fusion). For instance, for roll and pitch values, it is possible to combat gyroscope drift by implementing a complementary filter with low-passed accelerometer data. </p>
+                                    <h3><br>Odometry Motion Model</h3>
+                                    <p class="mb-4">Next I implemented the odom_motion_model function, which returns the probability that the robot in a certain state given its previous state and a control input. For each state there is assumed to be noise, resulting in a Gaussian distribution.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/odom_motion_model.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/odom_motion_model_code.png" alt="..." />
 
-                                    <p class="mb-4">The gyroscope in my IMU is pretty good in regards to drift. I did not have to adjust for accumulating error resulting in drift. The below graph shows the drift of my gyroscope over 4 seconds. It can be seen that over 4 seconds, the yaw drifts by about 0.25. This indicates a drift of about 0.0625 per second, which is insignificant.  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/gyro_drift.png" alt="..." />
+                                    <h3><br>Prediction Step</h3>
 
-                                    <p class="mb-4">One limitation of the sensor to be aware of is the value of the maximum angular velocity that the IMU can process in a singular data point. According to the datasheet, the full-scale range of the gyroscope defaults to +/- 250 dps. The sensor also has the ability to be adjusted for +/- 500 dps, +/- 1000 dps, and +/- 2000 dps. The default of +/- 250 dps is not sufficient for our applications because at high PWMs, our car is able to exceed 250 dps. To combat this problem, I increased the maximum angular velocity value to +/- 1000 dps.</p>
-                                    <p class="mb-4">IMU Datasheet: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/dps.png" alt="..." />
-                                    <p class="mb-4">Code addition for full-scale range adjustment: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/myfss.png" alt="..." />
+                                    <p class="mb-4">This function represents the prediction step of the Bayes Filter. It takes in current and previous poses of the robot and loops through every state and computes the probability it is at every other possible state. Therefore this computation requires iterating through multiple nested for loops, which can be computation intensive. States with probability less than 0.0001 were disregarded to speed up the loop. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/prediction_step.png" alt="..." />
                                     
-                                    <h3><br>Derivative Term</h3>
+                                    <h3><br>Sensor Model</h3>
 
-                                    <p class="mb-4">In my implementation to acquire yaw data, I simply integrated the raw gyroscope data. In this case, taking the derivative of a signal that is the integral of another signal is essentially equivalent to using the original signal itself. It makes sense mathematically, but it is also possible to use the original gyroscope signal itself to replace taking the derivative of the yaw. </p>
-                                    <p class="mb-4">Derivative kick did show up in my implementation when I changed the setpoint while the controller was active. It can be seen in the pwm graph of the tests that the d term spiked at each change of the setpoint. However, this did not cause a problem in the actual behavior of the robot. The graph of angle and setpoint for each of the tests above show that there were no strange movements of the robot when the setpoint was changed. </p>
-                                    <p class="mb-4">Because the derivative kick is not really an issue for my robot, I did not need to implement a low pass filter before my derivative term. </p>
+                                    <p class="mb-4">The sensor model determines the probability of a measurement given an array of observations. Essentially it calculates p(z|x). Sensor measurements were modeled with Gaussian noise.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/sensor_model.png" alt="..." />
                                     
-                                    <h3><br>Programming Implementation</h3>
+                                    <h3><br>Update Step</h3>
+                                    <p class="mb-4">Finally, the update step of the Bayes filter updates the local belief based on sensor values. The code iterated through each possible state, finds the probability of that measurement, and multiplies it by the belief that the robot is at that location. Lastly, the local belief is normalized.  </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/update_step.png" alt="..." />
 
-                                    <p class="mb-4">In Lab 5, I had a timer to dictate when my controller was running. In this lab, I implemented a TOGGLE_PID case command to start and stop the controller. I also moved the calculation of the PID from inside a case command to a separate function run_angular_pid() that runs in the main loop. This way, when commands are received from the computer and executed, the loop to run the controller continues. </p>
-                                    <p class="mb-4">TOGGLE_PID: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/toggle_pid.png" alt="..." />
-                                    <p class="mb-4">run_angular_pid: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid1.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid2.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/run_pid3.png" alt="..." />
-                                    <p class="mb-4">Main Loop: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/main_loop.png" alt="..." />
-                                    
-                                    
-                                    <p class="mb-4">TOGGLE_PID takes in an enabler flag, an angle setpoint, and the three PID gains. This was helpful in tuning PID gains without having to reupload code to the Artemis. When the controller is enabled, is it possible to send the Artemis different setpoint values while the controller is still running. Below is a video of the car turning 360 degrees, as the setpoint changes to the following angles: 0, 90, 180, 360. </p>
-                                    <p class="mb-4">Python Command: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/ble_circle.png" alt="..." />
-                                    <p class="mb-4">360 Test - Floor: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/v7Gf6EZQyGU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_angle.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/floor_pwm.png" alt="..." />
-                                    <p class="mb-4">In the future, when implementing stunts or navigation, it will be important that the setpoint can be updated in real time. Paths that the robot travels through will likely not be in a singular direction, especially in regards to search algorithms or avoiding obstacles. In those situations, it is crucial that the robot be able to turn in different directions while the controller is running. </p>
-                                    <p class="mb-4">Controlling the orientation while driving forward or backward will be important for keeping the car driving in a straight line for a certain distance. A good implementation of this would require good PID control of both distance and orientation from the robot. There would be two setpoints: the distance of the car to the nearest obstacle, and the orientation of the car. To make implementation of this smoother later, I could translate the code I had from lab 5 for linear control activation to be in similar format to the one I have in lab 6. That is, I would have a case command for linear control that takes in an enabler flag, a setpoint value, and PID gains. There could be two separate functions for linear and angular control so that it is easier to call each operation later. </p>
-                                    
-                                    <h3><br>Additional 5000+ Tasks</h3>
 
-                                    <h3><br>Integrator Wind Up Protection</h3>
-                                    <p class="mb-4">Integrator windup protection was implemented similar to the one in Lab 5. Please refer to Lab 5 section for more details. Integrator windup protection is helpful to ensure that the controller functions as desired on different surface textures such as floor vs carpet.  </p>
-                                    <p class="mb-4">Integral windup Arduino code: </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/integral-windup.png" alt="..." />
-                                    <p class="mb-4">Below is a video of the car running the same pushing and 360 rotation tests but on the carpet.</p>
-                                    <p class="mb-4">Pushing Test - Carpet: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Fc_Kq6QilkE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-angle.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet-push-pwm.png" alt="..." />
-                                    <p class="mb-4">360 Test - Carpet: </p>
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/se9w-24E-fA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_angle.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab6/carpet_pwm.png" alt="..." />
-                                    <p class="mb-4">It can be seen that in these examples, the controller reacts well to tests performed on the carpet. There are still no extraneous spikes or oscillations in the angle. Both angle and pwm graphs for carpet testing look similar to the graphs for testing done on the floor.   </p>
+                                    <h3><br>Results</h3>
+                                    <p class="mb-4">These are the results of running my Bayes Filter algorithm. The green line is where the robot actually is, the blue line is where it believes it is, and the red line is the odometry measurements. It can be seen that the blue and green lines trace each other decently well while the red line is quite off. </p>
+                                
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Eix1MamNGXo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/plotter.png" alt="..." />
+                                    <p class="mb-4">Below is the most probable state of each iteration along with its probability, as well as the ground truth pose. </p>
+
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states3.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states4.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states5.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states6.png" alt="..." />
                                     
-                                    <h3><br>References</h3>
-                                    <p class="mb-4">Ben Liao helped me figure out how to set the full-scale range to a higher dps value. </p>
+                                    <p class="mb-4">It can be seen that the probability the robot is in the belief state is almost 1.0 for all steps and errors were minimal. I would predict that the robot would perform slightly worse at estimating where it currently is when it sees more obstacles in different directions that appear, compared to a singular continuous wall. Generally though, the robot performs quite well in determining its current position. </p>
                                     
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
