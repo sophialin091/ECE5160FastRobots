@@ -184,7 +184,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="assets/img/portfolio/cabin.png" alt="..." />
+                            <img class="img-fluid" src="assets/img/portfolio/lab12/planning.png" alt="..." />
                         </div>
                     </div>
                 </div>
@@ -1468,56 +1468,57 @@
                                         <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
                                         <div class="divider-custom-line"></div>
                                     </div>
-                                    <!-- Portfolio Modal - Image-->
-                                    <!-- <img class="img-fluid rounded mb-5" src="assets/img/portfolio/submarine.png" alt="..." /> -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <!-- Portfolio Modal - Text-->
                                     
-                                    <!-- TASKS -->
-                                    <h3><br>TASKS</h3>
-                                    <p class="mb-4">In this lab, I implemented Bayes filter in Python by implementing the functions compute_control(), odom_motion_model(), prediction_step(), sensor_model(), and update_step().  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/bayes filter.png" alt="..." />
+                                    <h3><br>Objective</h3>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/map.png" alt="..." />
+                                    <p class="mb-4">The objective of this lab is to have the robot navigate through the world along the path shown above. The ultimate goal is to hit these points in order: </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/points.png" alt="..." />
                                     
-                                    <h3><br>Compute Control</h3>
-                                    <p class="mb-4">The compute_control function takes in the current pose and previous pose and returns the control information based on the odometry motion model. Each pose is a tuple of (x, y, theta). The odometry model attemps to depict a movement by splitting it up into three separate movements: an inital rotation towards the goal, a translation to the destination, and a final rotation to correct orientation.  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/odom_model.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/compute_control.png" alt="..." />
-                                    
-                                    <h3><br>Odometry Motion Model</h3>
-                                    <p class="mb-4">Next I implemented the odom_motion_model function, which returns the probability that the robot in a certain state given its previous state and a control input. For each state there is assumed to be noise, resulting in a Gaussian distribution.  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/odom_motion_model.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/odom_motion_model_code.png" alt="..." />
+                                    <h3><br>Path Execution Options</h3>
+                                    <strong>Pure Open Loop:</strong>
 
-                                    <h3><br>Prediction Step</h3>
-
-                                    <p class="mb-4">This function represents the prediction step of the Bayes Filter. It takes in current and previous poses of the robot and loops through every state and computes the probability it is at every other possible state. Therefore this computation requires iterating through multiple nested for loops, which can be computation intensive. States with probability less than 0.0001 were disregarded to speed up the loop. </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/prediction_step.png" alt="..." />
+                                    <p class="mb-4">In a purely open loop system, no form of closed loop control is used at all. Essentially I could manually adjust the PWMs and time the system to turn or move forward for a certain angle or distance. This method is highly unreliable and prone to variations due to battery level, floor friction, and could easily change in behavior from run to run. This would be very annoying to tune and largely inconsistent. </p>
                                     
-                                    <h3><br>Sensor Model</h3>
-
-                                    <p class="mb-4">The sensor model determines the probability of a measurement given an array of observations. Essentially it calculates p(z|x). Sensor measurements were modeled with Gaussian noise.  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/sensor_model.png" alt="..." />
+                                    <strong>Closed Loop Orientation Control:</strong>
+                                    <p class="mb-4">With closed loop orientation control, it is possible to control the exact angle the robot is turning. This is useful because it will stablize the system in terms of turns a lot better. With this method, I would calculate the ideal angle I need to turn in order to move from one point to the next consecutive point. This angle would then be set as the setpoint for the angular PID control. In addition to making a turn, using angular control while moving in a straight line motion will help the robot move forward in a straight line. With angular control, the controllabiliity and consistency of the robot performance is improved. </p>
                                     
-                                    <h3><br>Update Step</h3>
-                                    <p class="mb-4">Finally, the update step of the Bayes filter updates the local belief based on sensor values. The code iterated through each possible state, finds the probability of that measurement, and multiplies it by the belief that the robot is at that location. Lastly, the local belief is normalized.  </p>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/update_step.png" alt="..." />
+                                    <strong>Closed Loop Distance Control:</strong>
+                                    <p class="mb-4">In order to improve consistency in linear movement, it is possible to use the linear pid function to determine when to stop the robot when it is moving forward. By calculating how far away the robot needs to stop in regards to the nearest obstacle it is heading towards, I can program a distance setpoint for the robot to stop at. This linear control makes sure that the robot isn't travelling too far or not far enough when it is moving in a line. </p>
+                                    
+                                    <strong>Localization:</strong>
+                                    <p class="mb-4">In theory, using localization would be the most robust method of execution. In implementation, the robot needs to turn slowly and collect distance data points, process those points, and finally predict where it is in the world. By using localization, it is possible to correct for previously incurred errors and discreptancies, minimizing compounding errors. However, localization is much more involved in implementation as well as execution. If localization is inaccurate it would hurt the execution and the robot would take the wrong steps.</p>
+                                    
+                                    <h3><br>Final Choice</h3>
 
+                                    <p class="mb-4">The final chosen execution methodology was a combination of linear and angular PID control. I did not think purely open loop was a good idea. It would take too long to tune and still wouldn't work very well for either orientation or linear movement. I also did not choose to implement localization because in my lab 11, it can be seen that the worst localization point was pretty much in a different square on the floor. Assuming worst case error, the robot would wrongly determine the step size to take and would result in a really off path. My final method was to use angular PID to make accurate turns given a calculated turn angle and then use the linear PID to stop the robot when it was a certain distance away from the nearest obstacle. </p>
+                                    <p class="mb-4">All turns would be implemented using angular PID control. Straight forward drives were either done using timing, linear PID, or a combination of both, depending on how far the nearest wall in the direction of motion was. For points that were far away from the wall, solely timing was used because the ToF sensor is inconsistent in reading distances too large. For points with a medium distance away from the wall, first timing was used to shorten the distance to the wall and the linear PID was implemented. Finally, for points with a short distance to the nearest wall in the direction of motion, only linear PID was used. </p>
+                                    
+                                    <h3><br>Implementation</h3>
+                                    <p class="mb-4">Both the angular and linear PID functions are implemented under a single function called run_pid(). This function is called in the main loop, only when the enabler variable run_pid_loop is set to true. This variable is set to true when the START_PID_MVMT is called. The SET_TUNING_CONSTS command sets the corresponding variables of kp, ki, kd and the LPF alpha for both PID controls. The SET_SETPOINTS command takes in 5 parameters to set the setpoints of the PID controls. The fourth and fifth arguments set the deadbands of the pwm. The third argument was an enabler for the linear PID function. When the value was 0, the linear PID would not be utilized, and when it was 1, the linear PID would be activated. This toggle is necessary because the linear PID control was not used for all forward movements. The second argument represents the setpoint angle for the angular PID. Lastly, the meaning of the first argument changes depending on whether the linear PID enabler is active. When the enabler is 0, the first argument represents the PWM to move straight forward. When the enabler is on, the first argument represents the distance setpoint away from the wall the robot should stop at. </p>
+                                    <p class="mb-4">run_pid()</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/run-pid1.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/run-pid2.png" alt="..." />
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/run-pid3.png" alt="..." />
+                                    <p class="mb-4">START_PID_MVMT</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/start-pid-mvmt.png" alt="..." />
+                                    <p class="mb-4">SET_TUNING_CONSTS</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/tuning_costs.png" alt="..." />
+                                    <p class="mb-4">SET_SETPOINTS</p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/set_setpoints.png" alt="..." />
+
+                                    <p class="mb-4">With these bluetooth commands it was possible to start the robot from the computer. I manually programmed the path I wanted the robot to follow in Python. </p>
+                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab12/python.jpg" alt="..." />
 
                                     <h3><br>Results</h3>
-                                    <p class="mb-4">These are the results of running my Bayes Filter algorithm. The green line is where the robot actually is, the blue line is where it believes it is, and the red line is the odometry measurements. It can be seen that the blue and green lines trace each other decently well while the red line is quite off. </p>
-                                
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Eix1MamNGXo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/plotter.png" alt="..." />
-                                    <p class="mb-4">Below is the most probable state of each iteration along with its probability, as well as the ground truth pose. </p>
-
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states1.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states2.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states3.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states4.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states5.png" alt="..." />
-                                    <img class="img-fluid rounded mb-5" src="assets/img/portfolio/lab10/states6.png" alt="..." />
+                                    <p class="mb-4">Below are two videos of the robot following the path in the world and reaching each of the desired setpoints. </p>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/KW41vjEVYJg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/rbd5rnmQyko" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     
-                                    <p class="mb-4">It can be seen that the probability the robot is in the belief state is almost 1.0 for all steps and errors were minimal. I would predict that the robot would perform slightly worse at estimating where it currently is when it sees more obstacles in different directions that appear, compared to a singular continuous wall. Generally though, the robot performs quite well in determining its current position. </p>
+                                    <p class="mb-4">It can be seen that in the final execution, the robot was able to take the correct path around the world and pass through each of the desired setpoints. </p>
+                                    <p class="mb-4">I did not use localization or Bayes Filter so I did not have inference data, or separate planning and execution steps.</p>
+                                    
+                                    <h3><br>Acknowledgements</h3>
+                                    <p class="mb-4">I worked with Ben Liao for this lab and we worked together on tuning the python instructions to make the robot move in the path we wanted. Thanks to Prof. Helbling and course staff for setting up second world to use. </p>
                                     
                                     <button class="btn btn-primary" data-bs-dismiss="modal">
                                         <i class="fas fa-xmark fa-fw"></i>
